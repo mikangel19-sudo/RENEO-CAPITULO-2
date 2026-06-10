@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NRP 8ª Ed. — Lección 2: Anticipación y Preparación para la Reanimación</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+:root{
+  --azul:#0057A8;--azul-claro:#E8F1FB;--azul-med:#4A90D9;
+  --verde:#0A7C4E;--verde-claro:#E6F5EE;
+  --rojo:#C0392B;--rojo-claro:#FDECEA;
+  --ambar:#B8620A;--ambar-claro:#FEF3E2;
+  --morado:#6C3483;--morado-claro:#F5EEF8;
+  --gris:#2C3345;--gris-med:#5A6270;--gris-claro:#F4F5F7;
+  --borde:#DDE2EA;--blanco:#FFFFFF;--radio:10px;
+  --sombra:0 2px 12px rgba(0,0,0,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'IBM Plex Sans',sans-serif;background:#F0F3F8;color:var(--gris);min-height:100vh;}
+.motivacion{background:linear-gradient(135deg,#0057A8,#1a7fd4);color:#fff;padding:20px 24px;text-align:center;}
+.motivacion-frase{font-size:clamp(14px,3vw,17px);font-weight:500;line-height:1.6;max-width:700px;margin:0 auto;}
+.motivacion-sub{font-size:13px;opacity:.82;margin-top:8px;}
+.header{background:var(--azul);color:#fff;padding:16px 24px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,87,168,.3);}
+.header-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.badge-ed{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;font-size:11px;font-weight:500;padding:3px 10px;letter-spacing:.5px;white-space:nowrap;}
+.header h1{font-size:clamp(14px,3vw,18px);font-weight:600;flex:1;}
+.header-sub{font-size:12px;opacity:.75;margin-top:4px;}
+.tabs{display:flex;gap:4px;overflow-x:auto;background:var(--blanco);padding:10px 16px 0;border-bottom:2px solid var(--borde);scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:8px 14px;border:none;background:none;font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:500;color:var(--gris-med);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .2s;border-radius:6px 6px 0 0;}
+.tab:hover{color:var(--azul);background:var(--azul-claro);}
+.tab.activa{color:var(--azul);border-bottom-color:var(--azul);background:var(--azul-claro);}
+.contenido{max-width:900px;margin:0 auto;padding:20px 16px 40px;}
+.seccion{display:none;}
+.seccion.visible{display:block;}
+.card{background:var(--blanco);border-radius:var(--radio);border:1px solid var(--borde);box-shadow:var(--sombra);padding:20px;margin-bottom:16px;}
+.card-titulo{font-size:14px;font-weight:600;color:var(--azul);display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
+.stat{flex:1;min-width:130px;background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);padding:12px 14px;text-align:center;box-shadow:var(--sombra);}
+.stat-num{font-size:22px;font-weight:600;}
+.stat-label{font-size:11px;color:var(--gris-med);margin-top:3px;line-height:1.4;}
+.punto{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--gris-claro);}
+.punto:last-child{border-bottom:none;}
+.punto-num{min-width:26px;height:26px;border-radius:50%;background:var(--azul);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.punto-texto{font-size:14px;line-height:1.65;}
+.punto-texto strong{color:var(--azul);}
+.alerta{border-radius:8px;padding:12px 16px;font-size:13px;line-height:1.6;margin-top:12px;display:flex;gap:10px;align-items:flex-start;}
+.alerta-azul{background:var(--azul-claro);border-left:4px solid var(--azul);color:#1a3c6e;}
+.alerta-ambar{background:var(--ambar-claro);border-left:4px solid var(--ambar);color:#5D3A08;}
+.alerta-verde{background:var(--verde-claro);border-left:4px solid var(--verde);color:#0A3D2A;}
+.alerta-rojo{background:var(--rojo-claro);border-left:4px solid var(--rojo);color:#641E16;}
+.alerta-morado{background:var(--morado-claro);border-left:4px solid var(--morado);color:#4A235A;}
+
+/* PREGUNTA 4 — tarjetas */
+.p4-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.p4-card{border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);}
+.p4-header{padding:10px 14px;font-size:12px;font-weight:700;letter-spacing:.4px;color:#fff;}
+.p4-body{padding:12px 14px;font-size:12.5px;line-height:1.6;color:var(--gris);}
+.p4-body ul{padding-left:16px;}
+.p4-body li{margin-bottom:3px;}
+
+/* PERSONAL TABLA */
+.personal-tabla{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+.personal-tabla th{background:var(--azul);color:#fff;padding:9px 12px;text-align:left;font-weight:600;}
+.personal-tabla td{padding:9px 12px;border-bottom:1px solid var(--borde);vertical-align:top;line-height:1.5;}
+.personal-tabla tr:last-child td{border-bottom:none;}
+.personal-tabla tr:nth-child(even) td{background:var(--gris-claro);}
+
+/* EQUIPO CHECKLIST */
+.equipo-sec{margin-bottom:14px;}
+.equipo-sec h4{font-size:13px;font-weight:600;color:var(--azul);margin-bottom:8px;padding:6px 10px;background:var(--azul-claro);border-radius:6px;}
+.eq-item{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--gris-claro);font-size:13px;}
+.eq-item:last-child{border-bottom:none;}
+.eq-check{width:18px;height:18px;border:2px solid var(--azul);border-radius:4px;flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.eq-check.marcado{background:var(--verde);border-color:var(--verde);}
+.eq-check.marcado::after{content:'✓';color:#fff;font-size:11px;font-weight:700;}
+.eq-progreso{font-size:12px;color:var(--gris-med);margin-top:8px;text-align:right;}
+
+/* FLASHCARDS */
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+.fc{border-radius:var(--radio);cursor:pointer;perspective:1000px;height:150px;user-select:none;}
+.fc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1);}
+.fc.volteada .fc-inner{transform:rotateY(180deg);}
+.fc-frente,.fc-dorso{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:var(--radio);display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;border:1px solid var(--borde);}
+.fc-frente{background:var(--azul);color:#fff;font-size:13px;font-weight:500;line-height:1.5;}
+.fc-dorso{background:var(--blanco);color:var(--gris);transform:rotateY(180deg);font-size:13px;line-height:1.55;}
+.fc-hint{font-size:11px;text-align:center;color:var(--gris-med);margin-bottom:10px;}
+.fc-badges{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.fc-badge{font-size:12px;padding:4px 12px;border-radius:20px;font-weight:500;}
+
+/* EXAMEN */
+.examen-info{background:var(--azul-claro);border:1px solid #90B8E0;border-radius:var(--radio);padding:14px 16px;margin-bottom:16px;font-size:13px;color:#1a3c6e;line-height:1.6;}
+.pregunta-bloque{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);padding:18px;margin-bottom:14px;box-shadow:var(--sombra);}
+.pregunta-num{font-size:11px;font-weight:600;color:var(--gris-med);letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px;}
+.pregunta-texto{font-size:14px;font-weight:500;color:var(--gris);margin-bottom:14px;line-height:1.5;}
+.opciones{display:flex;flex-direction:column;gap:8px;}
+.opcion{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;cursor:pointer;border:1.5px solid var(--borde);transition:all .15s;font-size:13px;line-height:1.5;}
+.opcion:hover{border-color:var(--azul-med);background:var(--azul-claro);}
+.opcion.correcta{border-color:var(--verde);background:var(--verde-claro);color:var(--verde);font-weight:500;}
+.opcion.incorrecta{border-color:var(--rojo);background:var(--rojo-claro);color:var(--rojo);}
+.opcion.desactivada{pointer-events:none;}
+.opcion input{margin-top:2px;flex-shrink:0;}
+.explicacion{margin-top:10px;padding:10px 14px;background:#E8F5E9;border-left:3px solid var(--verde);border-radius:6px;font-size:13px;color:#1A5C36;line-height:1.55;display:none;}
+.explicacion.visible{display:block;}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:8px;border:none;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:500;transition:all .2s;}
+.btn-azul{background:var(--azul);color:#fff;}
+.btn-azul:hover{background:#004080;}
+.btn-verde{background:var(--verde);color:#fff;}
+.btn-gris{background:var(--gris-claro);color:var(--gris);border:1px solid var(--borde);}
+.resultado-box{background:var(--blanco);border-radius:var(--radio);border:1px solid var(--borde);padding:24px;text-align:center;box-shadow:var(--sombra);display:none;margin-top:16px;}
+.resultado-box.visible{display:block;}
+.resultado-score{font-size:48px;font-weight:600;}
+.resultado-msg{font-size:15px;color:var(--gris-med);margin-top:6px;}
+.barra-progreso{height:8px;background:var(--gris-claro);border-radius:4px;margin:10px 0;overflow:hidden;}
+.barra-fill{height:100%;border-radius:4px;transition:width .6s;}
+
+/* CASOS CLÍNICOS */
+.caso-card{background:var(--blanco);border-radius:var(--radio);border:1px solid var(--borde);box-shadow:var(--sombra);margin-bottom:20px;overflow:hidden;}
+.caso-header{padding:14px 18px;color:#fff;font-size:14px;font-weight:600;}
+.caso-body{padding:16px 18px;}
+.caso-seccion{margin-bottom:14px;}
+.caso-seccion h4{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--gris-med);margin-bottom:6px;}
+.caso-texto{font-size:13.5px;line-height:1.65;color:var(--gris);}
+.caso-pregunta{background:var(--gris-claro);border-radius:8px;padding:12px 14px;margin:10px 0;font-size:13px;font-weight:500;color:var(--gris);}
+.caso-respuesta{background:var(--verde-claro);border-left:3px solid var(--verde);border-radius:6px;padding:10px 14px;font-size:13px;color:#0A3D2A;line-height:1.6;display:none;margin-top:6px;}
+.caso-respuesta.visible{display:block;}
+.btn-caso{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:6px;border:1.5px solid var(--azul);background:transparent;color:var(--azul);cursor:pointer;font-size:12px;font-weight:600;font-family:'IBM Plex Sans',sans-serif;margin-top:8px;transition:all .2s;}
+.btn-caso:hover{background:var(--azul-claro);}
+
+/* DIFF */
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:560px){.diff-grid{grid-template-columns:1fr;}.p4-grid{grid-template-columns:1fr;}}
+.diff-card{border-radius:var(--radio);padding:14px 16px;border:1px solid;}
+.diff-8{background:var(--azul-claro);border-color:#90B8E0;}
+.diff-9{background:var(--verde-claro);border-color:#7FCFAB;}
+.diff-label{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px;}
+.diff-8 .diff-label{color:var(--azul);}
+.diff-9 .diff-label{color:var(--verde);}
+.diff-item{font-size:13px;line-height:1.6;color:var(--gris);padding:4px 0;border-bottom:1px solid rgba(0,0,0,.06);display:flex;gap:6px;}
+.diff-item:last-child{border-bottom:none;}
+.diff-item::before{content:'▸';flex-shrink:0;}
+.diff-8 .diff-item::before{color:var(--azul);}
+.diff-9 .diff-item::before{color:var(--verde);}
+html{scroll-behavior:smooth;}
+
+/* TABS */
+.tabs{display:flex;gap:4px;overflow-x:auto;background:var(--blanco);padding:10px 16px 0;border-bottom:2px solid var(--borde);scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:8px 14px;border:none;background:none;font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:500;color:var(--gris-med);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .2s;border-radius:6px 6px 0 0;}
+.tab:hover{color:var(--azul);background:var(--azul-claro);}
+.tab.activa{color:var(--azul);border-bottom-color:var(--azul);background:var(--azul-claro);}
+
+to{opacity:1;transform:translateY(0);}}
+
+.svg-edit-overlay:hover .svg-edit-btn,.svg-edit-overlay.dragover 
+
+to{opacity:1;transform:translateY(0);}}
+
+/* ── BOTÓN CONFIGURACIÓN ── */
+.btn-config{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .2s;margin-left:auto;}
+.btn-config:hover{background:rgba(255,255,255,.28);}
+.btn-config.activo{background:#F39C12;border-color:#F39C12;}
+
+/* ── MODAL CONFIGURACIÓN ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:none;align-items:center;justify-content:center;}
+.modal-overlay.visible{display:flex;}
+.modal{background:#fff;border-radius:14px;padding:28px;width:min(460px,92vw);box-shadow:0 8px 40px rgba(0,0,0,.25);}
+.modal h2{font-size:16px;font-weight:600;color:#2C3345;margin-bottom:6px;}
+.modal p{font-size:13px;color:#5A6270;margin-bottom:18px;line-height:1.5;}
+.modal-input{width:100%;border:1.5px solid #DDE2EA;border-radius:8px;padding:10px 14px;font-size:14px;font-family:inherit;color:#2C3345;outline:none;transition:border-color .15s;box-sizing:border-box;}
+.modal-input:focus{border-color:#0057A8;}
+.modal-error{font-size:12px;color:#C0392B;margin-top:6px;display:none;}
+.modal-error.visible{display:block;}
+.modal-btns{display:flex;gap:10px;margin-top:18px;justify-content:flex-end;flex-wrap:wrap;}
+.modal-info{background:#E8F1FB;border-radius:8px;padding:12px 14px;font-size:13px;color:#1a3c6e;line-height:1.5;margin-bottom:16px;}
+
+/* ── BARRA MODO EDICIÓN ── */
+.edit-bar{background:#F39C12;color:#fff;padding:8px 24px;font-size:13px;font-weight:600;display:none;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:200;}
+.edit-bar.visible{display:flex;}
+.edit-badge{background:rgba(0,0,0,.2);border-radius:20px;padding:3px 12px;font-size:11px;}
+[contenteditable="true"]{outline:2px dashed rgba(243,156,18,.7);border-radius:4px;background:rgba(243,156,18,.06);cursor:text;min-width:4px;display:inline-block;}
+[contenteditable="true"]:focus{outline:2px solid #F39C12;background:rgba(243,156,18,.12);}
+
+/* ── EDICIÓN DE IMÁGENES ── */
+.svg-edit-wrap{position:relative;display:block;width:100%;}
+.svg-edit-wrap svg,.svg-edit-wrap img.img-reemplazada{display:block;width:100%;}
+.svg-edit-overlay{position:absolute;inset:0;background:transparent;border:2px dashed transparent;border-radius:10px;cursor:pointer;display:none;align-items:center;justify-content:center;transition:all .2s;z-index:10;}
+.svg-edit-overlay.activo{display:flex;}
+.svg-edit-overlay:hover{background:rgba(243,156,18,.18);border-color:#F39C12;}
+.svg-edit-overlay.dragover{background:rgba(243,156,18,.35);border-color:#E67E22;border-style:solid;}
+.svg-edit-btn{background:#F39C12;color:#fff;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;font-family:inherit;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25);text-align:center;line-height:1.4;opacity:0;transition:opacity .2s;}
+.svg-edit-overlay:hover .svg-edit-btn,.svg-edit-overlay.dragover .svg-edit-btn{opacity:1;}
+.img-reemplazada{border-radius:10px;width:100%;display:block;box-shadow:0 2px 8px rgba(0,0,0,.12);}
+#img-input-hidden{display:none;}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<!-- MOTIVACIÓN -->
+<div class="motivacion">
+  <div class="motivacion-frase" id="frase-motivacion"></div>
+  <div class="motivacion-sub">📚 Lección 2 de 11 · NRP 8ª Edición · Miles de profesionales de la salud ya lo lograron — ¡tú también puedes!</div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <span class="badge-ed">NRP 8ª EDICIÓN</span>
+    <h1>Lecci&#243;n 2: Anticipaci&#243;n y Preparaci&#243;n para la Reanimaci&#243;n</h1>
+    <div class="header-sub" style="opacity:1;font-size:12px;font-weight:500;color:rgba(255,255,255,.92);margin-top:3px;">Desarrollador: Dr. Miguel &#193;ngel Morales Meza &mdash; Instructor RENEO</div>
+    <button class="btn-config" id="btn-config-hdr" onclick="abrirConfig()">&#9881; Configuraci&#243;n</button>
+  </div>
+  <div class="header-sub">Material interactivo de estudio · Curso NRP · Para miles de médicos y enfermeras</div>
+</div>
+
+<!-- TABS -->
+
+
+
+
+
+</div>
+
+</div>
+
+<!-- BARRA MODO EDICIÓN -->
+<div class="edit-bar" id="edit-bar">
+  <span class="edit-badge">MODO EDICI&#211;N ACTIVO</span>
+  <span style="font-size:12px;">Haz clic sobre cualquier texto para editarlo. Pasa el cursor sobre las im&#225;genes para cambiarlas.</span>
+  <button onclick="guardarCambios()" style="background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:6px;padding:4px 12px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;">&#128190; Guardar cambios</button>
+  <button onclick="salirEdicion()" style="background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:6px;padding:4px 12px;cursor:pointer;font-family:inherit;font-size:12px;">&#10006; Salir</button>
+</div>
+
+<!-- Input file oculto para reemplazo de imágenes -->
+<input type="file" id="img-input-hidden" accept="image/*">
+
+<!-- MODAL CONFIGURACIÓN -->
+<div class="modal-overlay" id="modal-overlay" onclick="cerrarModalFuera(event)">
+  <div class="modal" id="modal-box">
+    <div id="modal-login">
+      <h2>&#9881; Configuraci&#243;n &#8212; Modo Edici&#243;n</h2>
+      <p>Ingresa la clave de acceso para activar el modo de edici&#243;n. Podr&#225;s modificar textos e im&#225;genes directamente en pantalla.</p>
+      <input type="password" class="modal-input" id="clave-input" placeholder="Clave de acceso" onkeydown="if(event.key==='Enter')verificarClave()">
+      <div class="modal-error" id="clave-error">Clave incorrecta. Int&#233;ntalo de nuevo.</div>
+      <div class="modal-btns">
+        <button class="btn btn-gris" onclick="cerrarModal()">Cancelar</button>
+        <button class="btn btn-azul" onclick="verificarClave()">Ingresar</button>
+      </div>
+    </div>
+    <div id="modal-cambiar-clave" style="display:none;">
+      <h2>&#128274; Cambiar clave de acceso</h2>
+      <p>Ingresa la nueva clave para el modo de edici&#243;n.</p>
+      <input type="password" class="modal-input" id="nueva-clave-1" placeholder="Nueva clave" style="margin-bottom:10px;">
+      <input type="password" class="modal-input" id="nueva-clave-2" placeholder="Confirmar nueva clave">
+      <div class="modal-error" id="cambio-error">Las claves no coinciden.</div>
+      <div class="modal-btns">
+        <button class="btn btn-gris" onclick="document.getElementById('modal-cambiar-clave').style.display='none';document.getElementById('modal-login').style.display='block';">Cancelar</button>
+        <button class="btn btn-azul" onclick="cambiarClave()">Guardar nueva clave</button>
+      </div>
+    </div>
+    <div id="modal-edicion-activa" style="display:none;">
+      <h2>&#9881; Modo edici&#243;n activo</h2>
+      <div class="modal-info">El modo de edici&#243;n est&#225; activo. Haz clic sobre cualquier texto para modificarlo directamente. Las im&#225;genes muestran un bot&#243;n al pasar el cursor para reemplazarlas.</div>
+      <div class="modal-btns">
+        <button class="btn btn-gris" onclick="mostrarCambiarClave()">&#128274; Cambiar clave</button>
+        <button style="background:var(--rojo);color:#fff;padding:10px 20px;border-radius:8px;border:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:500;" onclick="salirEdicion();cerrarModal();">&#10006; Desactivar edici&#243;n</button>
+        <button class="btn btn-azul" onclick="cerrarModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tabs" role="tablist">
+  <button class="tab activa" onclick="mostrarSeccion('conceptos',this)">📖 Conceptos clave</button>
+  <button class="tab" onclick="mostrarSeccion('preguntas4',this)">❓ Las 4 preguntas</button>
+  <button class="tab" onclick="mostrarSeccion('equipo',this)">🧰 Equipo y preparación</button>
+  <button class="tab" onclick="mostrarSeccion('comunicacion',this)">&#128226; Comunicaci&#243;n y debriefing</button>
+  <button class="tab" onclick="mostrarSeccion('flashcards',this)">🃏 Flashcards</button>
+  <button class="tab" onclick="mostrarSeccion('casos',this)">🏥 Casos clínicos</button>
+  <button class="tab" onclick="mostrarSeccion('examen',this)">✏️ Mini-examen</button>
+  <button class="tab" onclick="mostrarSeccion('diferencias',this)">🔄 8ª vs 9ª ed.</button>
+</div>
+
+<div class="contenido">
+
+<!-- ══════════ CONCEPTOS CLAVE ══════════ -->
+<div id="sec-conceptos" class="seccion visible">
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat" style="border-top:3px solid var(--azul);">
+      <div class="stat-num" style="color:var(--azul);">4</div>
+      <div class="stat-label">preguntas prenatales esenciales antes de cada parto</div>
+    </div>
+    <div class="stat" style="border-top:3px solid var(--verde);">
+      <div class="stat-num" style="color:var(--verde);">1</div>
+      <div class="stat-label">proveedor NRP mínimo presente en todo parto</div>
+    </div>
+    <div class="stat" style="border-top:3px solid var(--ambar);">
+      <div class="stat-num" style="color:var(--ambar);">2+</div>
+      <div class="stat-label">proveedores cuando hay factores de riesgo identificados</div>
+    </div>
+    <div class="stat" style="border-top:3px solid var(--rojo);">
+      <div class="stat-num" style="color:var(--rojo);">Briefing</div>
+      <div class="stat-label">previo al parto — imprescindible para mejorar los resultados de la reanimación</div>
+    </div>
+    <div class="stat" style="border-top:3px solid var(--morado);">
+      <div class="stat-num" style="color:var(--morado);">100%</div>
+      <div class="stat-label">de los partos requieren preparación anticipada del equipo</div>
+    </div>
+  </div>
+
+  <!-- Layout 65/35 -->
+  <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;">
+
+    <!-- Col izquierda 65% -->
+    <div style="flex:65;min-width:280px;">
+
+      <div class="card">
+        <div class="card-titulo">🎯 Puntos clave de la Lección 2</div>
+        <div class="punto"><div class="punto-num">1</div><div class="punto-texto">Antes de cada parto, el proveedor NRP debe hacer <strong>4 preguntas prenatales al obstetra</strong> para identificar factores de riesgo y anticipar la necesidad de reanimación.</div></div>
+        <div class="punto"><div class="punto-num">2</div><div class="punto-texto"><strong>Todo parto debe ser atendido por al menos 1 proveedor NRP calificado</strong>, dedicado exclusivamente al recién nacido, independientemente del riesgo aparente.</div></div>
+        <div class="punto"><div class="punto-num">3</div><div class="punto-texto">Si se identifican factores de riesgo, deben estar presentes <strong>al menos 2 proveedores NRP</strong> dedicados únicamente al manejo del bebé.</div></div>
+        <div class="punto"><div class="punto-num">4</div><div class="punto-texto">El equipo de reanimación debe <strong>verificarse antes de cada parto</strong>: equipo funcional, medicamentos disponibles y roles asignados.</div></div>
+        <div class="punto"><div class="punto-num">5</div><div class="punto-texto">El <strong>briefing previa al parto</strong> (reunión de equipo de 30–60 seg) asigna roles, anticipa los pasos y mejora la coordinación bajo presión.</div></div>
+        <div class="punto"><div class="punto-num">6</div><div class="punto-texto">La <strong>comunicación efectiva</strong> incluye hablar claro, confirmación de órdenes (closed-loop) y expresar preocupaciones sin jerarquía que lo impida.</div></div>
+        <div class="punto"><div class="punto-num">7</div><div class="punto-texto">La <strong>documentación precisa</strong> del tiempo de eventos (nacimiento, inicio de VPP, medicamentos) es parte esencial de la reanimación neonatal.</div></div>
+        <div class="punto"><div class="punto-num">8</div><div class="punto-texto">Muchos — pero no todos — los bebés que requerirán reanimación pueden ser identificados <strong>antes del nacimiento</strong> mediante los factores de riesgo prenatales e intraparto.</div></div>
+        <div class="alerta alerta-ambar" style="margin-top:16px"><span>⚠️</span><div><strong>Regla de oro:</strong> La imposibilidad de identificar todos los RN en riesgo justifica que TODO parto tenga al menos 1 proveedor NRP presente y el equipo preparado, sin excepción.</div></div>
+      </div>
+
+      <!-- Factores de riesgo -->
+      <div class="card">
+        <div class="card-titulo">⚠️ Factores de riesgo que anticipan necesidad de reanimación</div>
+        <p style="font-size:13px;color:var(--gris-med);margin-bottom:14px;">Se dividen en <strong>prenatales</strong> (identificables antes del parto) e <strong>intraparto</strong> (que aparecen durante el trabajo de parto):</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div style="background:var(--azul-claro);border-radius:8px;padding:14px;border:1px solid #90B8E0;">
+            <div style="font-size:12px;font-weight:700;color:var(--azul);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;">🤰 Factores Prenatales</div>
+            <ul style="font-size:12px;line-height:1.8;padding-left:16px;color:var(--gris);">
+              <li>Prematurez (&lt;37 semanas)</li>
+              <li>Gestación múltiple</li>
+              <li>Presentación anormal</li>
+              <li>Preeclampsia / HTA</li>
+              <li>Diabetes materna</li>
+              <li>Oligohidramnios / Polihidramnios</li>
+              <li>RCIU / macrosomia</li>
+              <li>Infección materna</li>
+              <li>Malformación fetal conocida</li>
+              <li>Disminución movimientos fetales</li>
+              <li>Hidrops fetal</li>
+              <li>Sin control prenatal</li>
+            </ul>
+          </div>
+          <div style="background:var(--ambar-claro);border-radius:8px;padding:14px;border:1px solid #F0AD4E;">
+            <div style="font-size:12px;font-weight:700;color:var(--ambar);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;">🏥 Factores Intraparto</div>
+            <ul style="font-size:12px;line-height:1.8;padding-left:16px;color:var(--gris);">
+              <li>Cesárea urgente o de emergencia</li>
+              <li>Parto instrumental (fórceps, vacuum)</li>
+              <li>Presentación de nalgas</li>
+              <li>Sufrimiento fetal (desaceleraciones)</li>
+              <li>Líquido amniótico meconial</li>
+              <li>Prolapso de cordón</li>
+              <li>Desprendimiento de placenta</li>
+              <li>Placenta previa con sangrado</li>
+              <li>Parto precipitado</li>
+              <li>Uso de opioides 4 h antes del parto</li>
+              <li>Fiebre materna intraparto</li>
+              <li>Anestesia general materna</li>
+            </ul>
+          </div>
+        </div>
+        <div class="alerta alerta-rojo" style="margin-top:12px"><span>🚨</span><div>Ante <strong>cualquiera</strong> de estos factores, se convoca al segundo proveedor NRP y se verifica el equipo completo. No se espera a que nazca el bebé para actuar.</div></div>
+      </div>
+
+
+    </div><!-- fin col izquierda -->
+
+    <!-- Col derecha 35% — Algoritmo con Lección 2 destacada -->
+    <div style="flex:35;min-width:240px;position:sticky;top:72px;">
+      <div class="card" style="padding:14px;">
+        <div class="card-titulo" style="font-size:13px;">📊 Algoritmo NRP 8ª Ed.</div>
+
+        <div style="background:linear-gradient(135deg,#E8F1FB,#D6EAF8);border:2px solid var(--azul);border-radius:8px;padding:10px 12px;margin-bottom:10px;text-align:center;">
+          <div style="font-size:11px;font-weight:700;color:var(--azul);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;">📖 Lección 2 — En el algoritmo</div>
+          <div style="font-size:11px;color:#1a3c6e;line-height:1.5;">Esta lección cubre todo lo que ocurre <strong>ANTES</strong> del nacimiento: las 4 preguntas, convocar al equipo, asignar roles y verificar el equipo.</div>
+        </div>
+
+        <svg viewBox="0 0 220 740" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+
+          <!-- BLOQUE DESTACADO: Lección 2 -->
+          <rect x="4" y="2" width="212" height="58" rx="8" fill="#0057A8" stroke="#F39C12" stroke-width="3"/>
+          <rect x="4" y="2" width="212" height="15" rx="8" fill="#F39C12"/>
+          <text x="110" y="13" text-anchor="middle" font-size="7.5" fill="white" font-family="sans-serif" font-weight="bold">▶ LECCIÓN 2 — AQUÍ ESTAMOS</text>
+          <text x="110" y="28" text-anchor="middle" font-size="8.5" fill="white" font-family="sans-serif" font-weight="bold">PREPARACIÓN PRENATAL</text>
+          <text x="110" y="39" text-anchor="middle" font-size="7.5" fill="#AED6F1" font-family="sans-serif">4 preguntas · Briefing · Roles</text>
+          <text x="110" y="50" text-anchor="middle" font-size="7.5" fill="#AED6F1" font-family="sans-serif">Verificar equipo · Documentación</text>
+
+          <!-- Flecha -->
+          <line x1="110" y1="60" x2="110" y2="70" stroke="#5A6270" stroke-width="1.5"/>
+          <polygon points="106,68 114,68 110,74" fill="#5A6270"/>
+
+          <!-- NACIMIENTO -->
+          <rect x="30" y="74" width="160" height="20" rx="10" fill="#E8F1FB" stroke="#0057A8" stroke-width="1.5"/>
+          <text x="110" y="88" text-anchor="middle" font-size="9" fill="#0057A8" font-family="sans-serif" font-weight="bold">NACIMIENTO</text>
+
+          <!-- Flecha -->
+          <line x1="110" y1="94" x2="110" y2="104" stroke="#5A6270" stroke-width="1.5"/>
+          <polygon points="106,102 114,102 110,108" fill="#5A6270"/>
+
+          <!-- Evaluación TRV -->
+          <rect x="10" y="108" width="200" height="34" rx="6" fill="#D6EAF8" stroke="#2980B9" stroke-width="1"/>
+          <text x="110" y="121" text-anchor="middle" font-size="8.5" fill="#154360" font-family="sans-serif" font-weight="bold">¿Término? ¿Respira/llora?</text>
+          <text x="110" y="133" text-anchor="middle" font-size="8.5" fill="#154360" font-family="sans-serif" font-weight="bold">¿Buen tono muscular?</text>
+
+          <!-- Bifurcación -->
+          <line x1="110" y1="142" x2="110" y2="150" stroke="#5A6270" stroke-width="1.5"/>
+          <line x1="110" y1="150" x2="40" y2="150" stroke="#27AE60" stroke-width="1.5"/>
+          <line x1="40" y1="150" x2="40" y2="162" stroke="#27AE60" stroke-width="1.5"/>
+          <polygon points="36,160 44,160 40,166" fill="#27AE60"/>
+          <text x="72" y="148" text-anchor="middle" font-size="7.5" fill="#27AE60" font-family="sans-serif" font-weight="bold">SÍ</text>
+          <line x1="110" y1="150" x2="180" y2="150" stroke="#C0392B" stroke-width="1.5"/>
+          <line x1="180" y1="150" x2="180" y2="162" stroke="#C0392B" stroke-width="1.5"/>
+          <polygon points="176,160 184,160 180,166" fill="#C0392B"/>
+          <text x="148" y="148" text-anchor="middle" font-size="7.5" fill="#C0392B" font-family="sans-serif" font-weight="bold">NO</text>
+
+          <!-- Rutina / Pasos iniciales -->
+          <rect x="5" y="166" width="72" height="28" rx="5" fill="#E8F8F0" stroke="#27AE60" stroke-width="1"/>
+          <text x="41" y="178" text-anchor="middle" font-size="7.5" fill="#1A5C36" font-family="sans-serif" font-weight="bold">Cuidados</text>
+          <text x="41" y="187" text-anchor="middle" font-size="7.5" fill="#1A5C36" font-family="sans-serif">de rutina</text>
+
+          <rect x="138" y="166" width="76" height="38" rx="5" fill="#FEF3E2" stroke="#E67E22" stroke-width="1.5"/>
+          <text x="176" y="177" text-anchor="middle" font-size="7.5" fill="#7D4E00" font-family="sans-serif" font-weight="bold">PASOS INICIALES</text>
+          <text x="176" y="187" text-anchor="middle" font-size="7" fill="#7D4E00" font-family="sans-serif">Calor · Posición</text>
+          <text x="176" y="196" text-anchor="middle" font-size="7" fill="#7D4E00" font-family="sans-serif">Secar · Estimular</text>
+          <rect x="138" y="166" width="76" height="11" rx="5" fill="#E67E22"/>
+          <text x="176" y="175" text-anchor="middle" font-size="6.5" fill="white" font-family="sans-serif" font-weight="bold">Lección 3</text>
+
+          <!-- Flecha central -->
+          <line x1="176" y1="204" x2="176" y2="214" stroke="#5A6270" stroke-width="1.5"/>
+          <line x1="176" y1="214" x2="110" y2="214" stroke="#5A6270" stroke-width="1.5"/>
+          <line x1="110" y1="214" x2="110" y2="224" stroke="#5A6270" stroke-width="1.5"/>
+          <polygon points="106,222 114,222 110,228" fill="#5A6270"/>
+
+          <!-- Evaluar -->
+          <rect x="10" y="228" width="200" height="24" rx="5" fill="#F4F5F7" stroke="#BDC3C7" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <text x="110" y="238" text-anchor="middle" font-size="8" fill="#2C3345" font-family="sans-serif" font-weight="bold">Evaluar FC + Respiración</text>
+          <text x="110" y="247" text-anchor="middle" font-size="7.5" fill="#5A6270" font-family="sans-serif">SpO₂ · Oxímetro · ECG</text>
+
+          <line x1="110" y1="252" x2="110" y2="262" stroke="#5A6270" stroke-width="1.5"/>
+          <polygon points="106,260 114,260 110,266" fill="#5A6270"/>
+
+          <!-- VPP -->
+          <rect x="10" y="266" width="200" height="40" rx="6" fill="#EAF4FB" stroke="#2980B9" stroke-width="1.5"/>
+          <text x="110" y="280" text-anchor="middle" font-size="8.5" fill="#1A3C6E" font-family="sans-serif" font-weight="bold">VPP</text>
+          <text x="110" y="292" text-anchor="middle" font-size="7.5" fill="#2980B9" font-family="sans-serif">Apnea / Jadeo / FC &lt;100 lpm</text>
+          <rect x="10" y="266" width="200" height="12" rx="6" fill="#2980B9"/>
+          <text x="110" y="275" text-anchor="middle" font-size="6.5" fill="white" font-family="sans-serif" font-weight="bold">Lección 4</text>
+
+          <line x1="110" y1="306" x2="110" y2="316" stroke="#5A6270" stroke-width="1.5"/>
+          <polygon points="106,314 114,314 110,320" fill="#5A6270"/>
+
+          <!-- Vía aérea avanzada -->
+          <rect x="10" y="320" width="200" height="38" rx="6" fill="#F5EEF8" stroke="#8E44AD" stroke-width="1.5"/>
+          <text x="110" y="334" text-anchor="middle" font-size="8.5" fill="#5B2C6F" font-family="sans-serif" font-weight="bold">VÍA AÉREA AVANZADA</text>
+          <text x="110" y="347" text-anchor="middle" font-size="7.5" fill="#8E44AD" font-family="sans-serif">Intubación ET · Máscara laríngea</text>
+          <rect x="10" y="320" width="200" height="12" rx="6" fill="#8E44AD"/>
+          <text x="110" y="329" text-anchor="middle" font-size="6.5" fill="white" font-family="sans-serif" font-weight="bold">Lección 5</text>
+
+          <line x1="110" y1="358" x2="110" y2="368" stroke="#5A6270" stroke-width="1.5"/>
+          <polygon points="106,366 114,366 110,372" fill="#5A6270"/>
+
+          <!-- Compresiones -->
+          <rect x="10" y="372" width="200" height="38" rx="6" fill="#FDEDEC" stroke="#C0392B" stroke-width="1.5"/>
+          <text x="110" y="386" text-anchor="middle" font-size="8.5" fill="#641E16" font-family="sans-serif" font-weight="bold">COMPRESIONES TORÁCICAS</text>
+          <text x="110" y="399" text-anchor="middle" font-size="7.5" fill="#C0392B" font-family="sans-serif">FC &lt;60 lpm · Relación 3:1</text>
+          <rect x="10" y="372" width="200" height="12" rx="6" fill="#C0392B"/>
+          <text x="110" y="381" text-anchor="middle" font-size="6.5" fill="white" font-family="sans-serif" font-weight="bold">Lección 6</text>
+
+          <line x1="110" y1="410" x2="110" y2="420" stroke="#5A6270" stroke-width="1.5"/>
+          <polygon points="106,418 114,418 110,424" fill="#5A6270"/>
+
+          <!-- Medicamentos -->
+          <rect x="10" y="424" width="200" height="38" rx="6" fill="#FADBD8" stroke="#A93226" stroke-width="2"/>
+          <text x="110" y="438" text-anchor="middle" font-size="8.5" fill="#641E16" font-family="sans-serif" font-weight="bold">MEDICAMENTOS</text>
+          <text x="110" y="451" text-anchor="middle" font-size="7.5" fill="#A93226" font-family="sans-serif">Epinefrina IV/ET · Expansores</text>
+          <rect x="10" y="424" width="200" height="12" rx="6" fill="#A93226"/>
+          <text x="110" y="433" text-anchor="middle" font-size="6.5" fill="white" font-family="sans-serif" font-weight="bold">Lección 7</text>
+
+          <line x1="110" y1="462" x2="110" y2="472" stroke="#5A6270" stroke-width="1.5"/>
+          <polygon points="106,470 114,470 110,476" fill="#5A6270"/>
+
+          <!-- Post-reanimación -->
+          <rect x="10" y="476" width="200" height="64" rx="6" fill="#E8F5EE" stroke="#1ABC9C" stroke-width="1.5"/>
+          <text x="110" y="490" text-anchor="middle" font-size="8" fill="#0A3D2A" font-family="sans-serif" font-weight="bold">CUIDADOS POST-REANIMACIÓN</text>
+          <text x="110" y="501" text-anchor="middle" font-size="7.5" fill="#0A7C4E" font-family="sans-serif">Lección 8 · RN Prematuro</text>
+          <text x="110" y="512" text-anchor="middle" font-size="7.5" fill="#0A7C4E" font-family="sans-serif">Lección 9 · Post-reanimación</text>
+          <text x="110" y="523" text-anchor="middle" font-size="7.5" fill="#0A7C4E" font-family="sans-serif">Lección 10 · Casos especiales</text>
+          <text x="110" y="534" text-anchor="middle" font-size="7.5" fill="#0A7C4E" font-family="sans-serif">Lección 11 · Ética</text>
+          <rect x="10" y="476" width="200" height="12" rx="6" fill="#1ABC9C"/>
+          <text x="110" y="485" text-anchor="middle" font-size="6.5" fill="white" font-family="sans-serif" font-weight="bold">Lecciones 8 · 9 · 10 · 11</text>
+
+          <!-- Nota final -->
+          <rect x="10" y="552" width="200" height="22" rx="5" fill="#FFF8E1" stroke="#F39C12" stroke-width="1.5"/>
+          <text x="110" y="561" text-anchor="middle" font-size="7.5" fill="#7D4E00" font-family="sans-serif" font-weight="bold">Lección 1 · Fundamentos</text>
+          <text x="110" y="571" text-anchor="middle" font-size="7" fill="#7D4E00" font-family="sans-serif">base de todo el algoritmo ↑</text>
+
+        </svg>
+
+      </div>
+    </div><!-- fin col derecha -->
+
+  </div><!-- fin 65/35 -->
+</div><!-- fin conceptos -->
+
+<!-- ══════════ LAS 4 PREGUNTAS ══════════ -->
+<div id="sec-preguntas4" class="seccion">
+  <div class="card">
+    <div class="card-titulo">❓ Las 4 preguntas prenatales del NRP</div>
+    <p style="font-size:13px;color:var(--gris-med);margin-bottom:16px;">Estas 4 preguntas deben hacerse al obstetra o responsable del parto <strong>antes de que nazca el bebé</strong>. Sus respuestas determinan el nivel de preparación y el personal necesario:</p>
+
+    <div class="p4-grid">
+      <div class="p4-card">
+        <div class="p4-header" style="background:var(--azul);">1 · Edad gestacional</div>
+        <div class="p4-body">
+          <strong style="color:var(--azul);">¿Cuál es la edad gestacional?</strong>
+          <ul style="margin-top:8px;">
+            <li>Determina si es término (≥37 sem) o prematuro</li>
+            <li>Los prematuros tienen mayor riesgo de apnea e hipotermia</li>
+            <li>Orienta sobre necesidad de surfactante</li>
+            <li>&lt;35 semanas: siempre convocar equipo completo</li>
+            <li>&lt;28 semanas: preparar para intubación y surfactante</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="p4-card">
+        <div class="p4-header" style="background:var(--verde);">2 · Líquido amniótico</div>
+        <div class="p4-body">
+          <strong style="color:var(--verde);">¿El líquido amniótico es claro?</strong>
+          <ul style="margin-top:8px;">
+            <li>Líquido meconial: alertar al equipo</li>
+            <li>Meconio espeso: mayor riesgo de SAM</li>
+            <li>Si RN vigoroso: no aspirar de rutina</li>
+            <li>Si RN deprimido con meconio: considerar aspiración traqueal</li>
+            <li>Líquido sanguinolento: pensar en DPPNI</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="p4-card">
+        <div class="p4-header" style="background:var(--ambar);">3 · Factores de riesgo adicionales</div>
+        <div class="p4-body">
+          <strong style="color:var(--ambar);">¿Hay factores de riesgo adicionales?</strong>
+          <ul style="margin-top:8px;">
+            <li>Cualquier factor prenatal o intraparto</li>
+            <li>Gestación múltiple (gemelar, triple)</li>
+            <li>Malformación fetal conocida</li>
+            <li>Uso de sedantes / opioides maternos</li>
+            <li>Respuesta: convocar 2.º proveedor NRP</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="p4-card">
+        <div class="p4-header" style="background:var(--rojo);">4 · Plan con el cord&#243;n umbilical</div>
+        <div class="p4-body">
+          <strong style="color:var(--rojo);">&#191;Cu&#225;l es el plan con el cord&#243;n umbilical?</strong>
+          <ul style="margin-top:8px;">
+            <li>Definir antes del parto si se realizar&#225; pinzamiento tardío del cord&#243;n</li>
+            <li>Pinzamiento tard&#237;o (&#8805;30&#8211;60 seg): beneficioso en RN vigorosos</li>
+            <li>Si el RN necesita reanimaci&#243;n: no retrasar — pinzar y reanimar</li>
+            <li>El cord&#243;n no debe retrasar la VPP en RN deprimidos</li>
+            <li>Comunicar el plan al equipo durante el briefing previo al parto</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="alerta alerta-azul"><span>💡</span><div><strong>Regla práctica:</strong> Si cualquier respuesta indica riesgo aumentado, el segundo proveedor debe estar en la sala <strong>antes</strong> del nacimiento, no llamado cuando ya nació el bebé.</div></div>
+  </div>
+
+  <!-- Briefing -->
+  <div class="card">
+    <div class="card-titulo">🗣️ El Briefing previo al parto</div>
+    <p style="font-size:13px;color:var(--gris-med);margin-bottom:14px;">Con la información de las 4 preguntas, el equipo realiza un briefing de 30–60 segundos que incluye:</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px;">
+      <div style="background:var(--azul-claro);border-radius:8px;padding:12px;border:1px solid #90B8E0;">
+        <div style="font-size:20px;text-align:center;margin-bottom:6px;">👤</div>
+        <div style="font-size:12px;font-weight:600;color:var(--azul);margin-bottom:4px;text-align:center;">Asignación de roles</div>
+        <div style="font-size:11.5px;color:var(--gris);line-height:1.5;text-align:center;">Líder · Vía aérea · Circulación · Documentador</div>
+      </div>
+      <div style="background:var(--verde-claro);border-radius:8px;padding:12px;border:1px solid #7FCFAB;">
+        <div style="font-size:20px;text-align:center;margin-bottom:6px;">🗺️</div>
+        <div style="font-size:12px;font-weight:600;color:var(--verde);margin-bottom:4px;text-align:center;">Plan anticipado</div>
+        <div style="font-size:11.5px;color:var(--gris);line-height:1.5;text-align:center;">"Si el bebé no respira, iniciamos VPP a los 30 seg"</div>
+      </div>
+      <div style="background:var(--ambar-claro);border-radius:8px;padding:12px;border:1px solid #F0AD4E;">
+        <div style="font-size:20px;text-align:center;margin-bottom:6px;">🧰</div>
+        <div style="font-size:12px;font-weight:600;color:var(--ambar);margin-bottom:4px;text-align:center;">Verificación de equipo</div>
+        <div style="font-size:11.5px;color:var(--gris);line-height:1.5;text-align:center;">Confirmar que todo funciona antes del nacimiento</div>
+      </div>
+      <div style="background:var(--morado-claro);border-radius:8px;padding:12px;border:1px solid #C39BD3;">
+        <div style="font-size:20px;text-align:center;margin-bottom:6px;">🆘</div>
+        <div style="font-size:12px;font-weight:600;color:var(--morado);margin-bottom:4px;text-align:center;">Recursos adicionales</div>
+        <div style="font-size:11.5px;color:var(--gris);line-height:1.5;text-align:center;">"Si necesitamos intubación, ¿a quién llamamos?"</div>
+      </div>
+    </div>
+    <div class="alerta alerta-verde"><span>✅</span><div>El briefing no toma más de 60 segundos y reduce significativamente los errores bajo presión. Un equipo que ya sabe su rol actúa más rápido y coordina mejor.</div></div>
+  </div>
+</div>
+
+<!-- ══════════ EQUIPO Y PREPARACIÓN ══════════ -->
+<div id="sec-equipo" class="seccion">
+
+  <div class="card">
+    <div class="card-titulo">👥 Personal requerido según factores de riesgo</div>
+    <table class="personal-tabla">
+      <tr>
+        <th>Situación</th>
+        <th>Personal mínimo requerido</th>
+        <th>Habilidades necesarias</th>
+      </tr>
+      <tr>
+        <td><strong>Parto de bajo riesgo</strong><br><small>Sin factores identificados</small></td>
+        <td>1 proveedor NRP dedicado al bebé</td>
+        <td>Pasos iniciales + VPP</td>
+      </tr>
+      <tr>
+        <td><strong>Factores de riesgo presentes</strong><br><small>Cualquiera de la lista prenatal/intraparto</small></td>
+        <td>≥2 proveedores NRP dedicados al bebé</td>
+        <td>VPP + Vía aérea avanzada</td>
+      </tr>
+      <tr>
+        <td><strong>Alto riesgo anticipado</strong><br><small>Prematuro extremo, malformación grave</small></td>
+        <td>Equipo completo: líder + vía aérea + circulación + documentador</td>
+        <td>Reanimación completa incluyendo medicamentos</td>
+      </tr>
+      <tr>
+        <td><strong>Parto gemelar o múltiple</strong></td>
+        <td>Un equipo completo por cada bebé esperado</td>
+        <td>Reanimación completa por bebé</td>
+      </tr>
+    </table>
+    <div class="alerta alerta-ambar"><span>⚠️</span><div>El proveedor NRP dedicado al bebé <strong>no puede tener otra responsabilidad simultánea</strong> (no puede atender a la madre y al bebé al mismo tiempo).</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">🧰 Lista de verificación del equipo de reanimación</div>
+    <p style="font-size:13px;color:var(--gris-med);margin-bottom:16px;">Verifica <strong>antes de cada parto</strong> que todo el equipo esté disponible y funcional. Haz clic en cada ítem para marcarlo:</p>
+
+    <div class="equipo-sec">
+      <h4>🌡️ Calor y entorno</h4>
+      <div id="eq-calor"></div>
+    </div>
+    <div class="equipo-sec">
+      <h4>🫁 Vía aérea y ventilación</h4>
+      <div id="eq-vaerea"></div>
+    </div>
+    <div class="equipo-sec">
+      <h4>💉 Circulación y medicamentos</h4>
+      <div id="eq-circulacion"></div>
+    </div>
+    <div class="equipo-sec">
+      <h4>📊 Monitoreo</h4>
+      <div id="eq-monitoreo"></div>
+    </div>
+    <div class="equipo-sec">
+      <h4>📋 Misceláneos</h4>
+      <div id="eq-misc"></div>
+    </div>
+
+    <div class="eq-progreso" id="eq-progreso-total">Elementos verificados: 0 / 0</div>
+    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-verde" onclick="marcarTodo()">✅ Marcar todo</button>
+      <button class="btn btn-gris" onclick="reiniciarChecklist()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== COMUNICACIÓN Y DEBRIEFING ===== -->
+<div id="sec-comunicacion" class="seccion">
+  <div class="contenido">
+<!-- Comunicación y documentación -->
+      <div class="card">
+        <div class="card-titulo">📋 Comunicación efectiva y documentación en sala de partos</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+          <div style="background:var(--verde-claro);border-radius:8px;padding:14px;border:1px solid #7FCFAB;">
+            <div style="font-size:12px;font-weight:700;color:var(--verde);margin-bottom:8px;">📢 Comunicación efectiva</div>
+            <ul style="font-size:12px;line-height:1.7;padding-left:14px;color:var(--gris);">
+              <li>Usar nombres al dar órdenes ("Juan, administra…")</li>
+              <li>Comunicación cerrada (closed-loop) siempre</li>
+              <li>Expresar preocupaciones sin importar jerarquía</li>
+              <li>Compartir información relevante con el equipo</li>
+              <li>Llamar ayuda adicional a tiempo</li>
+              <li>Debriefing al terminar la reanimación</li>
+            </ul>
+          </div>
+          <div style="background:var(--morado-claro);border-radius:8px;padding:14px;border:1px solid #C39BD3;">
+            <div style="font-size:12px;font-weight:700;color:var(--morado);margin-bottom:8px;">📝 Documentación precisa</div>
+            <ul style="font-size:12px;line-height:1.7;padding-left:14px;color:var(--gris);">
+              <li>Hora exacta del nacimiento</li>
+              <li>Hora de inicio de VPP</li>
+              <li>Hora y dosis de cada medicamento</li>
+              <li>FC en cada evaluación de 30 seg</li>
+              <li>Saturación de O₂ por minuto</li>
+              <li>Respuesta a cada intervención</li>
+            </ul>
+          </div>
+        </div>
+        <div class="alerta alerta-azul"><span>💡</span><div>Designar a <strong>una persona del equipo como cronometrista/documentador</strong> desde el inicio de la reanimación evita pérdida de datos críticos y reduce la carga cognitiva del líder.</div></div>
+      </div>
+
+      <!-- NUEVA CARD: Debriefing -->
+      <div class="card">
+        <div class="card-titulo">🔄 Debriefing post-reanimación — tan importante como la reanimación misma</div>
+        <p style="font-size:13px;color:var(--gris-med);margin-bottom:14px;">El <strong>debriefing</strong> es la reunión del equipo que ocurre <em>después</em> de la reanimación. El NRP lo considera una herramienta esencial de aprendizaje y mejora continua.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px;">
+
+          <div style="background:var(--azul-claro);border-radius:8px;padding:14px;border:1px solid #90B8E0;">
+            <div style="font-size:13px;font-weight:600;color:var(--azul);margin-bottom:8px;">🎯 ¿Qué es el debriefing?</div>
+            <p style="font-size:12.5px;color:var(--gris);line-height:1.6;">Una reunión estructurada del equipo <strong>después</strong> de la reanimación para revisar lo que ocurrió, identificar aciertos y áreas de mejora, en un ambiente sin juicio y enfocado en el aprendizaje.</p>
+          </div>
+
+          <div style="background:var(--verde-claro);border-radius:8px;padding:14px;border:1px solid #7FCFAB;">
+            <div style="font-size:13px;font-weight:600;color:var(--verde);margin-bottom:8px;">✅ ¿Cuándo se realiza?</div>
+            <ul style="font-size:12px;color:var(--gris);line-height:1.7;padding-left:14px;">
+              <li>Después de <strong>toda</strong> reanimación activa</li>
+              <li>Idealmente inmediatamente después o el mismo día</li>
+              <li>Puede ser breve (5–10 min) en el contexto clínico</li>
+              <li>También en simulaciones y práctica del curso</li>
+            </ul>
+          </div>
+
+          <div style="background:var(--ambar-claro);border-radius:8px;padding:14px;border:1px solid #F0AD4E;">
+            <div style="font-size:13px;font-weight:600;color:var(--ambar);margin-bottom:8px;">📋 ¿Qué se revisa?</div>
+            <ul style="font-size:12px;color:var(--gris);line-height:1.7;padding-left:14px;">
+              <li>¿Qué salió bien? (reforzar)</li>
+              <li>¿Qué se puede mejorar? (sin culpar)</li>
+              <li>¿Se ejecutó el algoritmo correctamente?</li>
+              <li>¿La comunicación fue efectiva?</li>
+              <li>¿Los roles fueron claros?</li>
+            </ul>
+          </div>
+
+          <div style="background:var(--morado-claro);border-radius:8px;padding:14px;border:1px solid #C39BD3;">
+            <div style="font-size:13px;font-weight:600;color:var(--morado);margin-bottom:8px;">📈 ¿Por qué es importante?</div>
+            <ul style="font-size:12px;color:var(--gris);line-height:1.7;padding-left:14px;">
+              <li>Mejora el desempeño en futuros eventos</li>
+              <li>Consolida el aprendizaje del equipo</li>
+              <li>Identifica brechas en conocimiento o equipo</li>
+              <li>Reduce errores repetidos</li>
+              <li>Apoya el bienestar emocional del equipo</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Modelo Plus-Delta -->
+        <div style="background:var(--gris-claro);border-radius:8px;padding:14px;margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:600;color:var(--gris);margin-bottom:10px;">🔧 Modelo Plus-Delta — la herramienta más usada en NRP</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:180px;background:#E8F8F0;border-radius:6px;padding:12px;border-left:4px solid var(--verde);">
+              <div style="font-size:18px;font-weight:700;color:var(--verde);margin-bottom:6px;">+ Plus</div>
+              <div style="font-size:12.5px;color:var(--gris);line-height:1.6;"><em>"¿Qué funcionó bien y debe mantenerse?"</em><br>Se refuerza lo positivo sin minimizarlo. Da confianza al equipo.</div>
+            </div>
+            <div style="flex:1;min-width:180px;background:#FEF3E2;border-radius:6px;padding:12px;border-left:4px solid var(--ambar);">
+              <div style="font-size:18px;font-weight:700;color:var(--ambar);margin-bottom:6px;">Δ Delta</div>
+              <div style="font-size:12.5px;color:var(--gris);line-height:1.6;"><em>"¿Qué cambiaríamos la próxima vez?"</em><br>Se identifican mejoras sin señalar culpables. El foco es el sistema, no la persona.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--gris-claro);border-radius:8px;padding:12px;margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:600;color:var(--gris);margin-bottom:8px;">💬 Ejemplo de debriefing breve post-reanimación:</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;gap:8px;align-items:flex-start;">
+              <span style="background:var(--azul);color:#fff;font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0;">LÍDER</span>
+              <span style="font-size:12px;color:var(--gris);line-height:1.5;">"Tomemos 5 minutos. ¿Qué salió bien en esta reanimación?"</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:flex-start;">
+              <span style="background:var(--verde);color:#fff;font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0;">EQUIPO</span>
+              <span style="font-size:12px;color:var(--gris);line-height:1.5;">"La comunicación cerrada funcionó bien, todos confirmamos las órdenes." (+)</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:flex-start;">
+              <span style="background:var(--verde);color:#fff;font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0;">EQUIPO</span>
+              <span style="font-size:12px;color:var(--gris);line-height:1.5;">"El laringoscopio tardó más de lo esperado en estar listo — la próxima vez lo verificamos antes." (Δ)</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:flex-start;">
+              <span style="background:var(--azul);color:#fff;font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0;">LÍDER</span>
+              <span style="font-size:12px;color:var(--gris);line-height:1.5;">"Bien identificado. Lo incluimos en la checklist de verificación antes del turno. ¿Algo más?"</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="alerta alerta-verde"><span>📊</span><div>Los equipos que realizan debriefing de forma regular muestran <strong>mejora significativa en el desempeño</strong> en reanimaciones posteriores. El NRP 8ª ed. incluye el debriefing como parte integral del ciclo de aprendizaje — no es opcional.</div></div>
+      </div>
+  </div>
+</div><!-- fin comunicacion -->
+
+<!-- ══════════ FLASHCARDS ══════════ -->
+<div id="sec-flashcards" class="seccion">
+  <p class="fc-hint">🃏 Toca cada tarjeta para revelar la respuesta. ¡Repasa tantas veces como necesites!</p>
+  <div class="fc-badges">
+    <span class="fc-badge" style="background:var(--azul-claro);color:var(--azul);" id="fc-total-badge"></span>
+    <span class="fc-badge" style="background:var(--verde-claro);color:var(--verde);" id="fc-vistas-badge"></span>
+  </div>
+  <div class="fc-grid" id="fc-contenedor"></div>
+  <div style="margin-top:14px;text-align:right">
+    <button class="btn btn-gris" onclick="reiniciarFlashcards()">🔄 Reiniciar tarjetas</button>
+  </div>
+</div>
+
+<!-- ══════════ CASOS CLÍNICOS ══════════ -->
+<div id="sec-casos" class="seccion">
+
+  <div class="alerta alerta-azul" style="margin-bottom:16px;"><span>🏥</span><div><strong>Casos clínicos de la Lección 2</strong> — Estos casos ilustran la importancia de los antecedentes prenatales y la preparación del equipo. Lee el caso, reflexiona y luego revela el análisis.</div></div>
+
+  <!-- CASO 1 -->
+  <div class="caso-card">
+    <div class="caso-header" style="background:linear-gradient(135deg,#0057A8,#1a7fd4);">🏥 Caso Clínico 1 — "El parto que nadie anticipó"</div>
+    <div class="caso-body">
+      <div class="caso-seccion">
+        <h4>Situación</h4>
+        <div class="caso-texto">Son las 3:15 am en el turno nocturno. Se recibe a una paciente de 34 años, G3P2, de 38.2 semanas, en trabajo de parto activo con 8 cm de dilatación. Refiere control prenatal regular y embarazo sin complicaciones. El obstetra de guardia informa al equipo: <em>"Es un parto normal, no necesitan preparar nada especial."</em> La sala de partos tiene el equipo de reanimación en el cuarto adjunto. El proveedor NRP de guardia está atendiendo a otro paciente en urgencias.</div>
+      </div>
+      <div class="caso-seccion">
+        <h4>Desarrollo</h4>
+        <div class="caso-texto">El parto se precipita inesperadamente. El bebé nace en 10 minutos. Al nacer: sin llanto, hipotonía marcada, FC de 70 lpm, cianosis generalizada. El equipo no está presente, el equipo de reanimación no está encendido ni preparado. Pasan 90 segundos antes de que alguien inicie los pasos iniciales.</div>
+      </div>
+
+      <div class="caso-pregunta">❓ Pregunta 1: ¿Qué errores de preparación y anticipación ocurrieron en este caso según la Lección 2 del NRP?</div>
+      <button class="btn-caso" onclick="toggleRespuesta('c1r1')">Revelar análisis ▼</button>
+      <div class="caso-respuesta" id="c1r1">
+        <strong>Errores identificados:</strong><br>
+        1. <strong>No se hicieron las 4 preguntas prenatales</strong> — aunque el embarazo parecía normal, la edad gestacional de 38.2 semanas y el trabajo de parto activo requerían verificación.<br>
+        2. <strong>El proveedor NRP no estaba dedicado exclusivamente al bebé</strong> — estaba atendiendo otro paciente, violando el principio de que debe haber al menos 1 proveedor dedicado en todo parto.<br>
+        3. <strong>No se realizó briefing</strong> — no había roles asignados ni plan anticipado.<br>
+        4. <strong>El equipo no estaba preparado ni verificado</strong> — estaba en otro cuarto y no encendido.<br>
+        5. <strong>La decisión de "no preparar nada"</strong> viola el principio NRP: todo parto requiere preparación, ya que algunos RN sin factores de riesgo requieren reanimación.
+      </div>
+
+      <div class="caso-pregunta" style="margin-top:12px;">❓ Pregunta 2: ¿Qué debería haber ocurrido según el protocolo NRP de la Lección 2?</div>
+      <button class="btn-caso" onclick="toggleRespuesta('c1r2')">Revelar análisis ▼</button>
+      <div class="caso-respuesta" id="c1r2">
+        <strong>Lo correcto según NRP Lección 2:</strong><br>
+        1. Hacer las 4 preguntas al obstetra al recibir a la paciente.<br>
+        2. Asignar un proveedor NRP dedicado exclusivamente al bebé desde el inicio del trabajo de parto activo.<br>
+        3. Trasladar y preparar el equipo de reanimación en la sala antes del nacimiento.<br>
+        4. Realizar briefing de equipo: asignar roles, verificar equipo, anticipar el plan de acción.<br>
+        5. Tener la cuna de calor radiante encendida y el equipo funcional antes del parto.<br>
+        Con esto, el RN habría recibido atención en los primeros 60 segundos (Minuto de Oro).
+      </div>
+    </div>
+  </div>
+
+  <!-- CASO 2 -->
+  <div class="caso-card">
+    <div class="caso-header" style="background:linear-gradient(135deg,#0A7C4E,#1ABC9C);">🏥 Caso Clínico 2 — "La preparación marca la diferencia"</div>
+    <div class="caso-body">
+      <div class="caso-seccion">
+        <h4>Situación</h4>
+        <div class="caso-texto">Son las 10:00 am. Ingresa paciente de 28 años, G1P0, 32.4 semanas, con trabajo de parto pretérmino que no se detuvo con tocólisis. Se convoca al equipo NRP. La proveedora líder hace las 4 preguntas al obstetra: 1) 32.4 semanas, 2) líquido amniótico claro, 3) sin otros factores de riesgo pero prematuro extremo, 4) 1 bebé. Se convoca al equipo completo (4 personas). Se realiza briefing de 45 segundos: roles asignados, plan si no respira, equipo verificado, bolsa de polietileno para el prematuro disponible.</div>
+      </div>
+      <div class="caso-seccion">
+        <h4>Desarrollo</h4>
+        <div class="caso-texto">El bebé nace, pesa 1,650 g. Sin llanto inicial, hipotonía leve, FC de 95 lpm. El equipo actúa de manera coordinada: calor, posición, estimulación. A los 20 segundos el bebé inicia llanto débil. FC sube a 110 lpm. Se coloca en bolsa de polietileno, sensor de SpO₂ y se transfiere a UCIN en 8 minutos con temperatura de 36.8°C.</div>
+      </div>
+
+      <div class="caso-pregunta">❓ Pregunta 1: ¿Qué elementos de la preparación y anticipación de la Lección 2 se ejecutaron correctamente?</div>
+      <button class="btn-caso" onclick="toggleRespuesta('c2r1')">Revelar análisis ▼</button>
+      <div class="caso-respuesta" id="c2r1">
+        <strong>Elementos ejecutados correctamente:</strong><br>
+        1. <strong>Las 4 preguntas prenatales</strong> se hicieron al obstetra antes del nacimiento.<br>
+        2. <strong>Se identificó el factor de riesgo</strong> (prematurez 32.4 sem) y se convocó equipo completo.<br>
+        3. <strong>Briefing previo</strong> con roles asignados, plan anticipado y equipo verificado.<br>
+        4. <strong>Equipo específico para prematurez</strong> disponible (bolsa de polietileno, servo-control de temperatura).<br>
+        5. <strong>La documentación</strong> del tiempo de cada intervención fue precisa (FC inicial, tiempo de respuesta, temperatura al alta).<br>
+        6. El desenlace favorable no fue suerte: fue el resultado directo de la preparación anticipada.
+      </div>
+
+      <div class="caso-pregunta" style="margin-top:12px;">❓ Pregunta 2: Si el bebé hubiera nacido con FC de 55 lpm y apnea, ¿cómo habría cambiado el plan según lo establecido en el briefing?</div>
+      <button class="btn-caso" onclick="toggleRespuesta('c2r2')">Revelar análisis ▼</button>
+      <div class="caso-respuesta" id="c2r2">
+        <strong>Modificación del plan:</strong><br>
+        El briefing ya había anticipado esta posibilidad ("Si el bebé no respira, iniciamos VPP a los 30 seg"). Con FC 55 lpm y apnea:<br>
+        1. Pasos iniciales rápidos (ya asignado a un miembro del equipo).<br>
+        2. VPP inmediata — el proveedor de vía aérea ya sabía su rol.<br>
+        3. Si no mejora FC en 30 seg de VPP efectiva → compresiones torácicas (ya asignado al tercer miembro).<br>
+        4. El documentador registra tiempos desde el inicio.<br>
+        La clave: el equipo no pierde tiempo decidiendo quién hace qué porque ya lo sabían desde el briefing.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ EXAMEN ══════════ -->
+<div id="sec-examen" class="seccion">
+  <div class="examen-info">
+    <strong>🎯 Mini-examen — Lección 2</strong> — Se seleccionan <strong>10 preguntas aleatorias</strong> de un banco de 30, exclusivamente del contenido de la Lección 2. Cada intento trae preguntas y opciones en orden diferente. ¡Aprueba con 8 o más!
+  </div>
+  <div id="preguntas-container"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+    <button class="btn btn-azul" id="btn-verificar" onclick="verificarExamen()">✅ Verificar respuestas</button>
+    <button class="btn btn-gris" id="btn-reiniciar-ex" onclick="reiniciarExamen()" style="display:none">🔄 Nuevas preguntas</button>
+  </div>
+  <div class="resultado-box" id="resultado-box">
+    <div class="resultado-score" id="resultado-score"></div>
+    <div class="barra-progreso"><div class="barra-fill" id="barra-fill"></div></div>
+    <div class="resultado-msg" id="resultado-msg"></div>
+    <div style="margin-top:16px;"><button class="btn btn-verde" onclick="reiniciarExamen()">🔄 Intentar con nuevas preguntas</button></div>
+  </div>
+</div>
+
+<!-- ══════════ DIFERENCIAS 8ª vs 9ª ══════════ -->
+<div id="sec-diferencias" class="seccion">
+  <div class="card">
+    <div class="card-titulo">🔄 Cambios de la 8ª a la 9ª Edición — Lección 2</div>
+    <p style="font-size:13px;color:var(--gris-med);margin-bottom:16px;">La preparación prenatal se refina en la 9ª edición con énfasis en situaciones específicas:</p>
+    <div class="diff-grid">
+      <div class="diff-card diff-8">
+        <div class="diff-label">8ª Edición (curso actual)</div>
+        <div class="diff-item">4 preguntas prenatales como herramienta estándar</div>
+        <div class="diff-item">Al menos 1 proveedor NRP en todo parto</div>
+        <div class="diff-item">≥2 proveedores si hay factores de riesgo</div>
+        <div class="diff-item">Briefing recomendado antes del parto de riesgo</div>
+        <div class="diff-item">Clampeo diferido 30–60 seg en RN vigorosos</div>
+        <div class="diff-item">Lista de verificación del equipo estandarizada</div>
+        <div class="diff-item">Documentación de tiempos durante la reanimación</div>
+      </div>
+      <div class="diff-card diff-9">
+        <div class="diff-label">9ª Edición (próximo curso)</div>
+        <div class="diff-item">Mayor énfasis en comunicación estructurada del equipo</div>
+        <div class="diff-item">Briefing obligatorio antes de partos de riesgo, no solo recomendado</div>
+        <div class="diff-item">Clampeo diferido considerado incluso en RN que requieren reanimación cuando es logísticamente posible</div>
+        <div class="diff-item">Mayor énfasis en debriefing post-reanimación como herramienta de mejora</div>
+        <div class="diff-item">Actualización en criterios para reanimación en límite de viabilidad</div>
+        <div class="diff-item">Énfasis en apoyo a la familia durante la reanimación</div>
+      </div>
+    </div>
+    <div class="alerta alerta-ambar"><span>📌</span><div>El examen de <strong>este curso evalúa la 8ª edición</strong>. Los cambios de la 9ª son contexto para tu desarrollo profesional continuo.</div></div>
+  </div>
+</div>
+
+</div><!-- fin contenido -->
+
+<script>
+// ─── SISTEMA DE CONFIGURACIÓN / MODO EDICIÓN ───
+var _claveDefault='90123265';
+var _claveActual=localStorage.getItem('nrp_clave')||_claveDefault;
+var _modoEdicion=false;
+var _imgTargetWrap=null;
+
+function abrirConfig(){
+  document.getElementById('modal-overlay').classList.add('visible');
+  if(_modoEdicion){
+    document.getElementById('modal-login').style.display='none';
+    document.getElementById('modal-edicion-activa').style.display='block';
+    document.getElementById('modal-cambiar-clave').style.display='none';
+  } else {
+    document.getElementById('modal-login').style.display='block';
+    document.getElementById('modal-edicion-activa').style.display='none';
+    document.getElementById('modal-cambiar-clave').style.display='none';
+    document.getElementById('clave-input').value='';
+    document.getElementById('clave-error').classList.remove('visible');
+  }
+}
+function cerrarModal(){
+  document.getElementById('modal-overlay').classList.remove('visible');
+}
+function cerrarModalFuera(e){
+  if(e.target===document.getElementById('modal-overlay'))cerrarModal();
+}
+function verificarClave(){
+  var val=document.getElementById('clave-input').value;
+  if(val===_claveActual){cerrarModal();activarEdicion();}
+  else{document.getElementById('clave-error').classList.add('visible');document.getElementById('clave-input').select();}
+}
+function activarEdicion(){
+  _modoEdicion=true;
+  document.getElementById('edit-bar').classList.add('visible');
+  var btn=document.getElementById('btn-config-hdr');
+  if(btn){btn.classList.add('activo');btn.textContent='✓ Modo Edición';}
+  // Textos editables
+  var excl=['svg','path','text','tspan','rect','circle','line','polyline','polygon','ellipse','g','defs','marker','SCRIPT','STYLE','INPUT','TEXTAREA','SELECT','BUTTON'];
+  document.querySelectorAll('body *').forEach(function(el){
+    if(excl.indexOf(el.tagName)!==-1)return;
+    if(el.closest('svg')||el.closest('script')||el.closest('style'))return;
+    var tieneTexto=false;
+    el.childNodes.forEach(function(n){if(n.nodeType===3&&n.textContent.trim().length>0)tieneTexto=true;});
+    if(tieneTexto){el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','false');}
+  });
+  // Imágenes editables
+  activarOverlaysImagenes();
+}
+function salirEdicion(){
+  _modoEdicion=false;
+  document.getElementById('edit-bar').classList.remove('visible');
+  var btn=document.getElementById('btn-config-hdr');
+  if(btn){btn.classList.remove('activo');btn.textContent='⚙️ Configuración';}
+  document.querySelectorAll('[contenteditable="true"]').forEach(function(el){el.removeAttribute('contenteditable');});
+  desactivarOverlaysImagenes();
+}
+function guardarCambios(){
+  desactivarOverlaysImagenes();
+  document.querySelectorAll('[contenteditable="true"]').forEach(function(el){el.removeAttribute('contenteditable');});
+  var html='<!DOCTYPE html>'+document.documentElement.outerHTML;
+  activarEdicion();
+  var blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download=_downloadName||'NRP_Cap2_Preparacion_editado.html';a.click();
+  URL.revokeObjectURL(url);
+}
+function mostrarCambiarClave(){
+  document.getElementById('modal-edicion-activa').style.display='none';
+  document.getElementById('modal-cambiar-clave').style.display='block';
+  document.getElementById('nueva-clave-1').value='';
+  document.getElementById('nueva-clave-2').value='';
+  document.getElementById('cambio-error').classList.remove('visible');
+}
+function cambiarClave(){
+  var c1=document.getElementById('nueva-clave-1').value;
+  var c2=document.getElementById('nueva-clave-2').value;
+  if(!c1||c1!==c2){document.getElementById('cambio-error').classList.add('visible');return;}
+  _claveActual=c1;localStorage.setItem('nrp_clave',c1);
+  document.getElementById('modal-cambiar-clave').style.display='none';
+  document.getElementById('modal-edicion-activa').style.display='block';
+  alert('Clave actualizada correctamente.');
+}
+function activarOverlaysImagenes(){
+  document.querySelectorAll('.contenido svg, .contenido .img-reemplazada').forEach(function(el){
+    if(el.parentElement&&el.parentElement.classList.contains('svg-edit-wrap')){
+      el.parentElement.querySelector('.svg-edit-overlay').classList.add('activo');return;
+    }
+    var wrap=document.createElement('div');wrap.className='svg-edit-wrap';
+    el.parentNode.insertBefore(wrap,el);wrap.appendChild(el);
+    var ov=document.createElement('div');
+    ov.className='svg-edit-overlay activo';
+    ov.innerHTML='<div class="svg-edit-btn">&#128247; Clic para cambiar imagen<br><span style="font-size:10px;font-weight:400;">o arrastra una imagen aquí</span></div>';
+    wrap.appendChild(ov);
+    ov.addEventListener('click',function(e){e.stopPropagation();_imgTargetWrap=wrap;document.getElementById('img-input-hidden').click();});
+    ov.addEventListener('dragover',function(e){e.preventDefault();ov.classList.add('dragover');});
+    ov.addEventListener('dragleave',function(){ov.classList.remove('dragover');});
+    ov.addEventListener('drop',function(e){
+      e.preventDefault();ov.classList.remove('dragover');
+      var file=e.dataTransfer.files[0];
+      if(file&&file.type.startsWith('image/')){_imgTargetWrap=wrap;procesarImagen(file);}
+    });
+  });
+}
+function desactivarOverlaysImagenes(){
+  document.querySelectorAll('.svg-edit-overlay').forEach(function(el){el.classList.remove('activo');});
+}
+function procesarImagen(file){
+  if(!_imgTargetWrap)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var dataUrl=e.target.result;
+    var svgEl=_imgTargetWrap.querySelector('svg');
+    var imgEl=_imgTargetWrap.querySelector('img.img-reemplazada');
+    var estilo='width:100%;display:block;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.12);';
+    if(svgEl){estilo=svgEl.getAttribute('style')||estilo;svgEl.remove();}
+    else if(imgEl){estilo=imgEl.getAttribute('style')||estilo;imgEl.remove();}
+    var nuevaImg=document.createElement('img');
+    nuevaImg.src=dataUrl;nuevaImg.className='img-reemplazada';nuevaImg.setAttribute('style',estilo);
+    var ov=_imgTargetWrap.querySelector('.svg-edit-overlay');
+    _imgTargetWrap.insertBefore(nuevaImg,ov);
+    ov.classList.add('activo');_imgTargetWrap=null;
+    _notif('✓ Imagen actualizada');
+  };
+  reader.readAsDataURL(file);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var inp=document.getElementById('img-input-hidden');
+  if(inp){inp.addEventListener('change',function(){
+    var file=this.files[0];
+    if(file&&file.type.startsWith('image/')){procesarImagen(file);}
+    this.value='';
+  });}
+});
+function _notif(msg){
+  var d=document.createElement('div');d.innerHTML=msg;
+  d.style.cssText='position:fixed;bottom:24px;right:24px;background:#0A7C4E;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;font-family:inherit;z-index:99999;box-shadow:0 4px 16px rgba(0,0,0,.2);animation:fadeInUp .3s ease;';
+  document.body.appendChild(d);setTimeout(function(){d.remove();},2500);
+}
+
+
+
+// ─── CONFIGURACIÓN / MODO EDICIÓN ───
+
+var frases = [
+  "La preparaci\u00f3n es la diferencia entre el caos y la excelencia. \u00a1Este cap\u00edtulo te ense\u00f1a exactamente eso!",
+  "Cada minuto de estudio hoy es un beb\u00e9 m\u00e1s seguro ma\u00f1ana. \u00a1Vale la pena!",
+  "\u00a1Las 4 preguntas prenatales son simples y poderosas! Aprender\u00e1s a usarlas con fluidez.",
+  "El NRP no es dif\u00edcil cuando entiendes el porqu\u00e9 de cada paso. \u00a1Sigue adelante!",
+  "Miles de profesionales han aprobado este curso. Con esta herramienta, t\u00fa tambi\u00e9n lo har\u00e1s.",
+  "Prepararse antes del parto salva vidas. Hoy aprendes c\u00f3mo hacerlo correctamente.",
+  "\u00a1Cada leci\u00f3n que dominas te acerca m\u00e1s a ser un proveedor NRP excepcional!"
+];
+document.getElementById('frase-motivacion').textContent = frases[Math.floor(Math.random() * frases.length)];
+
+// ── NAVEGACIÓN ──
+function mostrarSeccion(id, btn) {
+  document.querySelectorAll('.seccion').forEach(function(s){ s.classList.remove('visible'); });
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('activa'); });
+  document.getElementById('sec-' + id).classList.add('visible');
+  btn.classList.add('activa');
+}
+
+// ── CASOS CLÍNICOS ──
+function toggleRespuesta(id) {
+  var el = document.getElementById(id);
+  el.classList.toggle('visible');
+}
+
+// ── CHECKLIST EQUIPO ──
+var equipoData = {
+  'eq-calor': [
+    'Cuna de calor radiante encendida y precalentada',
+    'Toallas o compresas tibias para secar al RN',
+    'Bolsa de polietileno para prematuros (si <32 sem)',
+    'Gorro de lana o gasa para cabeza del RN',
+    'Termómetro disponible'
+  ],
+  'eq-vaerea': [
+    'Equipo de aspiración (succión) funcional — máx 100 mmHg',
+    'Perilla de aspiración',
+    'Sondas de aspiración (tallas 10F y 12F)',
+    'Mascarilla facial neonatal (talla 0 y 1)',
+    'Bolsa autoinflable o pieza en T con manómetro',
+    'Fuente de O₂ y aire medicinal disponibles',
+    'Tubos endotraqueales (2.5, 3.0, 3.5, 4.0 mm)',
+    'Laringoscopio con hoja recta (talla 0 y 1) — verificar luz',
+    'Pilas de respaldo para laringoscopio',
+    'Máscara laríngea neonatal (talla 1)',
+    'Detector de CO₂ para confirmar intubación',
+    'Estetoscopio neonatal'
+  ],
+  'eq-circulacion': [
+    'Catéter umbilical venoso (3.5F y 5F)',
+    'Equipo de cateterismo umbilical completo',
+    'Jeringas (1, 3, 5, 10 mL)',
+    'Solución salina 0.9% para dilución',
+    'Epinefrina 1:10,000 disponible y calculada',
+    'Expansores de volumen (SSN 0.9%) disponibles',
+    'Guantes estériles y campo estéril'
+  ],
+  'eq-monitoreo': [
+    'Oxímetro de pulso neonatal con sensor',
+    'Sensor de SpO₂ neonatal (verificar adhesivo)',
+    'Monitor cardíaco / ECG de 3 derivaciones (si disponible)',
+    'Glucómetro y tiras reactivas',
+    'Reloj o temporizador para documentar tiempos'
+  ],
+  'eq-misc': [
+    'Tabla de referencia de SpO₂ objetivo (minutos 1–10)',
+    'Tabla de dosis de medicamentos según peso estimado',
+    'Formato de documentación de reanimación disponible',
+    'Número de extensión de UCIN visible',
+    'Número de neonatólogo de guardia disponible'
+  ]
+};
+
+var estadoChecklist = {};
+
+function inicializarChecklist() {
+  Object.keys(equipoData).forEach(function(secId) {
+    var cont = document.getElementById(secId);
+    cont.innerHTML = '';
+    equipoData[secId].forEach(function(item, i) {
+      var key = secId + '_' + i;
+      estadoChecklist[key] = false;
+      var div = document.createElement('div');
+      div.className = 'eq-item';
+      div.innerHTML = '<div class="eq-check" id="chk-' + key + '" onclick="toggleCheck(\'' + key + '\')"></div><span>' + item + '</span>';
+      cont.appendChild(div);
+    });
+  });
+  actualizarProgresoChecklist();
+}
+
+function toggleCheck(key) {
+  estadoChecklist[key] = !estadoChecklist[key];
+  var el = document.getElementById('chk-' + key);
+  if (estadoChecklist[key]) el.classList.add('marcado');
+  else el.classList.remove('marcado');
+  actualizarProgresoChecklist();
+}
+
+function actualizarProgresoChecklist() {
+  var total = Object.keys(estadoChecklist).length;
+  var marcados = Object.values(estadoChecklist).filter(function(v){ return v; }).length;
+  document.getElementById('eq-progreso-total').textContent = 'Elementos verificados: ' + marcados + ' / ' + total + (marcados === total && total > 0 ? ' ✅ ¡Equipo listo!' : '');
+}
+
+function marcarTodo() {
+  Object.keys(estadoChecklist).forEach(function(key) {
+    estadoChecklist[key] = true;
+    var el = document.getElementById('chk-' + key);
+    if (el) el.classList.add('marcado');
+  });
+  actualizarProgresoChecklist();
+}
+
+function reiniciarChecklist() {
+  Object.keys(estadoChecklist).forEach(function(key) {
+    estadoChecklist[key] = false;
+    var el = document.getElementById('chk-' + key);
+    if (el) el.classList.remove('marcado');
+  });
+  actualizarProgresoChecklist();
+}
+
+// ── FLASHCARDS ──
+var todasFlashcards = [
+  {p:"¿Cuáles son las 4 preguntas prenatales del NRP?", r:"1) ¿Cuál es la edad gestacional? 2) ¿El líquido amniótico es claro? 3) ¿Hay factores de riesgo adicionales? 4) ¿Cuál es el plan con el cordón umbilical?"},
+  {p:"¿Cuántos proveedores NRP deben estar presentes en un parto sin factores de riesgo?", r:"Al menos 1 proveedor NRP calificado, dedicado exclusivamente al manejo del recién nacido."},
+  {p:"¿Cuántos proveedores NRP se requieren cuando hay factores de riesgo identificados?", r:"Al menos 2 proveedores NRP calificados, dedicados exclusivamente al bebé, además del equipo que atiende a la madre."},
+  {p:"¿Qué es el briefing previo al parto y qué incluye?", r:"Reunión de equipo de 30–60 seg antes del nacimiento. Incluye: asignación de roles, plan anticipado, verificación del equipo y recursos adicionales disponibles."},
+  {p:"¿Por qué se hacen las 4 preguntas prenatales antes del parto?", r:"Para identificar factores de riesgo, anticipar la necesidad de reanimación, determinar el personal necesario y preparar el equipo adecuado antes del nacimiento."},
+  {p:"¿Qué implica que un bebé sea de 32 semanas al hacer las 4 preguntas?", r:"Prematurez extrema: convocar equipo completo, preparar bolsa de polietileno, tener surfactante disponible, anticipar VPP y posible intubación."},
+  {p:"¿Qué se debe hacer si el líquido amniótico es meconial?", r:"Alertar al equipo. Si el RN nace vigoroso: no aspirar de rutina. Si el RN está deprimido: considerar aspiración traqueal directa e iniciar reanimación."},
+  {p:"¿Por qué cada bebé en un parto gemelar requiere su propio equipo?", r:"Porque no es posible reanimar dos RN simultáneamente con el mismo equipo. Cada bebé requiere un proveedor NRP dedicado exclusivamente."},
+  {p:"¿Qué es la comunicación cerrada (closed-loop) en el contexto de la preparación?", r:"Durante el briefing y la reanimación: el receptor repite la orden del líder, la ejecuta y confirma su realización. Reduce errores de comunicación."},
+  {p:"¿Qué información debe documentarse durante la reanimación neonatal?", r:"Hora de nacimiento, hora de inicio de VPP, FC en cada evaluación de 30 seg, saturación de O₂, hora y dosis de medicamentos, respuesta a cada intervención."},
+  {p:"¿Qué factores prenatales aumentan el riesgo de necesitar reanimación?", r:"Prematurez, gestación múltiple, preeclampsia, diabetes materna, oligohidramnios, RCIU, malformación fetal conocida, infección materna, presentación anormal, hidrops fetal."},
+  {p:"¿Qué factores intraparto aumentan el riesgo de necesitar reanimación?", r:"Cesárea urgente, parto instrumental, sufrimiento fetal, líquido meconial, prolapso de cordón, DPPNI, placenta previa, parto precipitado, uso de opioides maternos 4 h antes."},
+  {p:"¿Por qué TODO parto requiere preparación aunque no haya factores de riesgo?", r:"Porque no todos los RN que requerirán reanimación pueden identificarse antes del nacimiento. La preparación universal garantiza respuesta inmediata en cualquier caso."},
+  {p:"¿Para qué sirve designar un documentador/cronometrista durante la reanimación?", r:"Para registrar tiempos precisos de cada evento (inicio de VPP, dosis de medicamentos, respuestas de FC), reducir la carga cognitiva del líder y garantizar documentación completa."},
+  {p:"¿Qué verificación debe hacerse del laringoscopio antes del parto?", r:"Verificar que la luz funciona y es brillante, que la hoja está firme, que hay baterías de repuesto disponibles. Se revisa antes de cada parto de riesgo."},
+  {p:"¿Qué es lo primero que debe hacer el proveedor NRP al llegar a un parto de riesgo?", r:"Hacer las 4 preguntas prenatales al obstetra, identificar factores de riesgo, convocar personal adicional si es necesario, verificar equipo y realizar briefing del equipo."},
+  {p:"¿Cuál es el objetivo del briefing previo al parto de alto riesgo?", r:"Reducir errores bajo presión asignando roles explícitamente, anticipando el plan de acción, verificando el equipo y estableciendo cómo se pedirá ayuda adicional si se necesita."},
+  {p:"Si se usan opioides maternos 4 horas antes del parto, ¿qué se debe anticipar?", r:"Mayor riesgo de depresión respiratoria neonatal. Se prepara el equipo completo con atención especial a VPP y se considera disponibilidad de naloxona si hay depresión respiratoria."},
+  {p:"¿Qué preparación especial requiere un prematuro menor de 32 semanas?", r:"Bolsa de polietileno para prevenir hipotermia, servo-control de temperatura, colchón exotérmico, considerar surfactante precoz, equipo de intubación preparado."},
+  {p:"¿En qué se diferencia el rol del líder del equipo en el briefing vs durante la reanimación?", r:"En el briefing organiza anticipadamente. Durante la reanimación dirige en tiempo real, delega tareas, mantiene visión global, toma decisiones y decide cuándo pedir ayuda adicional."}
+];
+
+var fcVolteo = [];
+var fcActuales = [];
+
+function mezclar(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function renderFlashcards() {
+  fcActuales = mezclar(todasFlashcards);
+  fcVolteo = new Array(fcActuales.length).fill(false);
+  var cont = document.getElementById('fc-contenedor');
+  cont.innerHTML = '';
+  fcActuales.forEach(function(fc, i) {
+    var div = document.createElement('div');
+    div.className = 'fc';
+    div.onclick = (function(idx){ return function(){
+      fcVolteo[idx] = !fcVolteo[idx];
+      div.classList.toggle('volteada', fcVolteo[idx]);
+      actualizarProgFC();
+    };})(i);
+    div.innerHTML = '<div class="fc-inner"><div class="fc-frente"><span>' + fc.p + '</span></div><div class="fc-dorso"><span>' + fc.r + '</span></div></div>';
+    cont.appendChild(div);
+  });
+  document.getElementById('fc-total-badge').textContent = 'Total: ' + fcActuales.length + ' tarjetas';
+  actualizarProgFC();
+}
+
+function actualizarProgFC() {
+  var v = fcVolteo.filter(function(x){ return x; }).length;
+  document.getElementById('fc-vistas-badge').textContent = 'Revisadas: ' + v + ' / ' + fcActuales.length;
+}
+
+function reiniciarFlashcards() { renderFlashcards(); }
+
+// ── BANCO DE 30 PREGUNTAS — EXCLUSIVAS LECCIÓN 2 ──
+var bancoPreguntras = [
+  {t:"¿Cuáles son las 4 preguntas prenatales que el proveedor NRP debe hacer antes de cada parto?", ops:["Edad gestacional, líquido amniótico, factores de riesgo adicionales, plan con el cordón umbilical","Apgar esperado, peso fetal, presentación, paridad materna","Presión arterial materna, glucosa, hemoglobina, grupo sanguíneo","Temperatura materna, FC fetal, dinámica uterina, dilatación cervical"], c:0, e:"Las 4 preguntas son: 1) ¿Edad gestacional? 2) ¿Líquido amniótico claro? 3) ¿Factores de riesgo adicionales? 4) ¿Plan con el cordón umbilical? Orientan la preparación antes del nacimiento."},
+  {t:"¿Cuántos proveedores NRP calificados deben estar dedicados exclusivamente al bebé en un parto sin factores de riesgo?", ops:["Ninguno, el obstetra puede atender al bebé","Al menos 1 proveedor NRP dedicado exclusivamente al RN","2 proveedores siempre, independientemente del riesgo","El proveedor puede atender madre y bebé simultáneamente"], c:1, e:"Todo parto debe tener al menos 1 proveedor NRP dedicado exclusivamente al bebé, sin importar el nivel de riesgo aparente."},
+  {t:"¿Cuántos proveedores NRP se requieren cuando se identifican factores de riesgo prenatales o intraparto?", ops:["1 proveedor es suficiente si es experimentado","Al menos 2 proveedores dedicados exclusivamente al bebé","3 proveedores siempre que haya cualquier factor de riesgo","Solo si el bebé nace deprimido se convoca al segundo proveedor"], c:1, e:"Con factores de riesgo identificados, al menos 2 proveedores NRP calificados deben estar presentes y dedicados exclusivamente al manejo del bebé."},
+  {t:"¿Qué es el briefing previo al parto en NRP?", ops:["Una reunión clínica de 30 minutos para revisar el expediente","Una reunión de equipo de 30–60 segundos para asignar roles, anticipar el plan y verificar el equipo","Una capacitación de emergencia cuando el bebé ya nació deprimido","La presentación formal del caso ante el jefe de servicio"], c:1, e:"El briefing es una reunión corta (30–60 seg) antes del nacimiento que asigna roles, establece el plan anticipado, verifica equipo y define cómo pedir ayuda adicional."},
+  {t:"¿Por qué todo parto requiere preparación aunque no haya factores de riesgo identificados?", ops:["Es solo un requisito administrativo del hospital","Porque no todos los RN que requerirán reanimación pueden identificarse antes del nacimiento","Porque la ley obliga a preparar el equipo en todos los partos","Solo los hospitales universitarios deben hacerlo en todos los partos"], c:1, e:"Muchos RN que requieren reanimación no muestran factores de riesgo previos. La preparación universal garantiza respuesta inmediata en cualquier parto."},
+  {t:"¿Cuál de los siguientes es un factor de riesgo PRENATAL que indica necesidad de mayor preparación?", ops:["Ruptura de membranas 2 horas antes del parto","Líquido amniótico meconial espeso durante el trabajo de parto","Diabetes materna con control prenatal deficiente","Cesárea de emergencia por sufrimiento fetal"], c:2, e:"La diabetes materna es un factor prenatal (identificable antes del trabajo de parto). Las otras opciones son factores intraparto que aparecen durante el trabajo de parto."},
+  {t:"¿Cuál de los siguientes es un factor de riesgo INTRAPARTO que anticipa necesidad de reanimación?", ops:["Oligohidramnios diagnosticado a las 30 semanas","Restricción del crecimiento intrauterino (RCIU)","Prolapso de cordón umbilical durante el trabajo de parto","Presentación podálica diagnosticada por ultrasonido a las 36 semanas"], c:2, e:"El prolapso de cordón ocurre durante el trabajo de parto (factor intraparto). El oligohidramnios, la RCIU y la presentación podálica son factores prenatales."},
+  {t:"Si la 4ª pregunta prenatal revela que se espera un embarazo gemelar, ¿qué implica para la preparación?", ops:["Se prepara un equipo y se atiende al primer bebé antes de ocuparse del segundo","Se requiere un equipo completo y un proveedor NRP dedicado por cada bebé esperado","Con 2 proveedores es suficiente para atender a ambos bebés simultáneamente","Solo el primer gemelo requiere equipo preparado ya que el segundo generalmente es más vigoroso"], c:1, e:"Cada bebé en un parto múltiple requiere su propio equipo completo y un proveedor NRP dedicado exclusivamente, ya que no es posible reanimar dos bebés simultáneamente."},
+  {t:"¿Qué información debe ser documentada con precisión durante la reanimación neonatal?", ops:["Solo el puntaje Apgar al minuto 1 y 5","Hora de nacimiento, inicio de VPP, FC en cada evaluación, SpO₂, hora y dosis de medicamentos, respuesta a intervenciones","Solo los medicamentos administrados y sus dosis","Únicamente los datos que solicita el expediente clínico institucional"], c:1, e:"La documentación precisa incluye tiempos de cada evento y respuesta a cada intervención. Esta información es clave para evaluar la efectividad de la reanimación y tomar decisiones."},
+  {t:"¿Cuál es el propósito de designar un 'documentador/cronometrista' durante la reanimación?", ops:["Para liberar al líder de responsabilidades administrativas permanentemente","Para registrar tiempos precisos, reducir la carga cognitiva del líder y garantizar documentación completa","Solo para cumplir requisitos legales del expediente clínico","Para supervisar al equipo y corregir sus errores técnicos"], c:1, e:"El documentador registra tiempos y datos críticos, lo que reduce la carga cognitiva del líder y garantiza que la información esté disponible para decisiones y análisis posteriores."},
+  {t:"Si la 2ª pregunta prenatal revela líquido amniótico meconial espeso y el RN nace deprimido, ¿qué se debe anticipar?", ops:["Solo dar O₂ libre y esperar respuesta","Preparar equipo de aspiración traqueal directa e iniciar secuencia de reanimación por depresión del RN","Administrar corticosteroides al RN inmediatamente","Solo dar VPP estándar sin modificaciones"], c:1, e:"Con meconio y RN deprimido se considera aspiración traqueal directa antes de VPP. El equipo debe estar preparado para esto antes del nacimiento si el riesgo es conocido."},
+  {t:"¿Qué verificación debe realizarse del laringoscopio antes de un parto de riesgo?", ops:["Solo verificar que está en la caja","Verificar que la luz es brillante y estable, la hoja está firme y hay baterías de repuesto","Solo verificar la fecha de caducidad de los tubos","No es necesario verificarlo hasta que se vaya a usar"], c:1, e:"El laringoscopio debe verificarse antes del parto: luz brillante, hoja firme, baterías funcionales y repuesto disponible. Un laringoscopio con luz débil en una intubación de emergencia puede ser fatal."},
+  {t:"¿Qué preparación especial requiere un prematuro menor de 32 semanas según la Lección 2?", ops:["Solo mayor oxígeno suplementario desde el nacimiento","Bolsa de polietileno, servo-control de temperatura, equipo de intubación preparado y considerar surfactante","Solo monitoreo adicional de SpO₂","Solo una segunda persona de apoyo en sala"], c:1, e:"El prematuro <32 semanas requiere: bolsa de polietileno (previene hipotermia por evaporación), servo-control de temperatura, equipo de intubación preparado, y disponibilidad de surfactante."},
+  {t:"¿Qué implica para el equipo el uso de opioides maternos en las 4 horas previas al parto?", ops:["No tiene relevancia clínica para el RN","Anticipar posible depresión respiratoria neonatal, preparar equipo completo y considerar disponibilidad de naloxona","Administrar preventivamente naloxona a todo RN de madre que recibió opioides","Solo vigilar la SpO₂ por 10 minutos y luego dar de alta"], c:1, e:"Los opioides atraviesan la placenta y pueden producir depresión respiratoria en el RN. El equipo debe prepararse para VPP y tener disponible naloxona en caso de depresión respiratoria persistente."},
+  {t:"¿Cuál de las siguientes acciones forma parte de un briefing correcto antes del parto?", ops:["Revisar el expediente completo de la madre durante 15 minutos","Asignar roles explícitos al equipo, revisar el plan anticipado y verificar el equipo","Esperar a que nazca el bebé y luego asignar tareas según la situación","Discutir el caso con el jefe de guardia antes de actuar"], c:1, e:"El briefing incluye: asignación de roles, revisión del plan anticipado ('si no respira, iniciamos VPP'), verificación de equipo y definición de cómo obtener recursos adicionales."},
+  {t:"¿Por qué el proveedor NRP dedicado al bebé NO puede también atender a la madre?", ops:["Es solo una convención cultural sin base clínica","Porque la reanimación neonatal requiere atención y habilidades exclusivas que no pueden dividirse con otra tarea simultánea","Porque los médicos no pueden atender madre e hijo al mismo tiempo por razones legales","Solo aplica en hospitales de tercer nivel"], c:1, e:"La reanimación neonatal requiere atención exclusiva. Un proveedor que atiende a la madre simultáneamente no puede ejecutar adecuadamente los pasos del algoritmo NRP en el tiempo requerido."},
+  {t:"¿Cuántos proveedores NRP se necesitan para un parto triple (3 bebés)?", ops:["2 proveedores, uno para el primer bebé y otro para los otros dos","3 equipos completos, uno dedicado por cada bebé esperado","1 equipo con 3 personas puede atender los 3 bebés secuencialmente","Solo se necesitan más proveedores si los bebés nacen con factores de riesgo"], c:1, e:"Cada bebé en un parto múltiple requiere su propio equipo con al menos 1 proveedor dedicado exclusivamente. Un parto triple requiere 3 equipos completos preparados."},
+  {t:"¿Qué diferencia a un factor de riesgo prenatal de uno intraparto?", ops:["Los prenatales son más graves que los intraparto","Los prenatales son identificables antes del trabajo de parto; los intraparto aparecen durante el trabajo de parto o en el parto mismo","Los intraparto solo ocurren en cesáreas","No existe diferencia clínica entre ambos tipos"], c:1, e:"Los factores prenatales se conocen antes del trabajo de parto (RCIU, diabetes, prematurez). Los intraparto aparecen durante el parto (sufrimiento fetal, meconio, prolapso de cordón) y pueden cambiar el nivel de preparación requerido."},
+  {t:"¿Cuál de los siguientes escenarios requiere convocar un equipo COMPLETO de reanimación (4 personas)?", ops:["Parto de término sin factores de riesgo a las 39 semanas","Parto pretérmino de 27 semanas con sospecha de hipoplasia pulmonar por oligohidramnios severo","Parto de 37 semanas con líquido amniótico claro y buena variabilidad fetal","Gestante multípara de 38 semanas con parto precipitado pero RN vigoroso"], c:1, e:"Un prematuro de 27 semanas con sospecha de hipoplasia pulmonar requiere equipo completo: lídertécnica, vía aérea avanzada, circulación/medicamentos y documentador, todo listo antes del nacimiento."},
+  {t:"¿Qué debe verificarse del oxímetro de pulso antes del parto de riesgo?", ops:["Solo que esté enchufado","Que funciona, tiene sensor neonatal adhesivo y cable disponibles, y que el proveedor sabe cómo colocarlo en la mano derecha del RN","Que la batería esté al 100%","No es necesario verificarlo hasta que el bebé nazca"], c:1, e:"El oxímetro debe estar funcional con sensor neonatal listo. Se coloca en la mano derecha (preductal) del RN para medición precisa. La verificación previa evita pérdidas de tiempo crítico durante la reanimación."},
+  {t:"Según la Lección 2, ¿qué se debe hacer si durante el briefing alguien del equipo no está familiarizado con un procedimiento anticipado?", ops:["Continuar el briefing sin mencionar ese procedimiento","El líder debe asignar ese procedimiento a quien sí lo domina y reorganizar los roles antes del nacimiento","Esperar hasta que el bebé nazca para decidir quién lo hace","No es relevante ya que en la práctica todos improvisan"], c:1, e:"El briefing sirve exactamente para identificar y resolver estas situaciones antes del nacimiento. Si alguien no domina un procedimiento, los roles se reasignan para que la persona más calificada lo ejecute."},
+  {t:"¿Cuál es la secuencia correcta de acciones del proveedor NRP al llegar a un parto de riesgo identificado?", ops:["Preparar medicamentos primero, luego convocar al equipo y finalmente hacer las preguntas","Hacer las 4 preguntas prenatales, identificar factores de riesgo, convocar personal, verificar equipo y realizar briefing — todo antes del nacimiento","Esperar a que el bebé nazca para evaluar si realmente se necesitaba preparación","Revisar el expediente de la madre durante 20 minutos y luego preparar el equipo"], c:1, e:"La secuencia correcta es: 4 preguntas → identificar riesgos → convocar personal necesario → verificar equipo completo → briefing del equipo. Todo esto antes del nacimiento."},
+  {t:"¿Qué se entiende por 'expresar preocupaciones sin jerarquía que lo impida' en la Lección 2?", ops:["Que solo el médico puede expresar preocupaciones clínicas","Que cualquier miembro del equipo puede y debe comunicar una preocupación clínica relevante, independientemente de su cargo o nivel jerárquico","Que las discusiones de equipo se hacen después de la reanimación, no durante","Que el equipo no debe tener jerarquías durante la reanimación"], c:1, e:"El NRP establece que la seguridad del paciente requiere que cualquier miembro del equipo pueda señalar un riesgo o error sin importar su posición. El líder debe crear ese ambiente desde el briefing."},
+  {t:"¿Cuál es la primera acción a realizar ante un parto gemelar inminente según la Lección 2?", ops:["Preparar 1 equipo y reutilizarlo para el segundo bebé si el primero está bien","Convocar 2 equipos completos con proveedores NRP dedicados, uno para cada bebé, antes del nacimiento","Esperar a que nazca el primer bebé para decidir si se necesita equipo para el segundo","Pedir al obstetra que retrase el segundo nacimiento para dar tiempo a prepararse"], c:1, e:"Un parto gemelar requiere 2 equipos completos preparados antes del nacimiento, cada uno con su proveedor NRP dedicado, ya que ambos bebés pueden necesitar reanimación simultáneamente."},
+  {t:"¿Qué información proporciona la pregunta sobre la edad gestacional en el contexto de la preparación NRP?", ops:["Solo determina el puntaje Apgar esperado","Orienta sobre madurez pulmonar, riesgo de apnea, hipotermia, necesidad de surfactante, intubación precoz y nivel de equipo requerido","Solo determina si se necesita incubadora o cuna de calor","No tiene relevancia para la preparación del equipo de reanimación"], c:1, e:"La edad gestacional es el factor predictivo más importante de necesidad de reanimación. Determina equipamiento específico, riesgo de complicaciones y nivel de personal requerido."},
+  {t:"¿Cuándo debe iniciarse la verificación del equipo de reanimación antes de un parto?", ops:["En el momento en que el bebé corona en el canal de parto","Antes del nacimiento — inmediatamente al conocer que hay un parto de riesgo, o de rutina antes de cada turno","Solo si el obstetra indica que va a ser un parto complicado","Cuando el bebé ya está en la cuna de reanimación y se ve que no respira"], c:1, e:"El equipo debe verificarse antes del nacimiento. Muchos hospitales tienen una verificación de rutina al inicio de cada turno. Cuando se identifica riesgo, se hace verificación adicional antes del parto específico."},
+  {t:"¿Cuál es la diferencia entre 'preparación de rutina' y 'preparación para parto de alto riesgo' según NRP Lección 2?", ops:["No hay diferencia, siempre se hace lo mismo","Rutina: 1 proveedor + equipo básico. Alto riesgo: ≥2 proveedores + equipo completo + briefing estructurado + recursos adicionales anticipados","Solo difiere en el número de personas, el equipo siempre es el mismo","Alto riesgo implica siempre intubar preventivamente al RN"], c:1, e:"En partos de rutina: 1 proveedor NRP con equipo básico. En alto riesgo: ≥2 proveedores, equipo completo verificado, briefing estructurado con plan anticipado y recursos de rescate disponibles."},
+  {t:"¿Por qué se considera que la 2ª pregunta prenatal (sobre el líquido amniótico) cambia el manejo del RN?", ops:["Solo afecta si el obstetra lo considera relevante","La presencia de meconio en el líquido amniótico cambia el protocolo de manejo de la vía aérea del RN, especialmente si nace deprimido","El líquido amniótico solo importa si el RN tiene problemas respiratorios al nacer","No influye en la preparación del equipo de reanimación"], c:1, e:"El meconio en el líquido puede causar síndrome de aspiración meconial. Si el RN nace deprimido con meconio, se considera aspiración traqueal directa, lo que requiere equipo de intubación preparado desde antes del nacimiento."},
+  {t:"¿Qué se entiende por 'compartir información relevante con el equipo' en la comunicación efectiva del NRP?", ops:["Discutir el caso en la bitácora clínica después de la reanimación","Durante la reanimación, verbalizar en voz alta los hallazgos críticos (FC, SpO₂, respuesta) para que todo el equipo tome decisiones informadas en tiempo real","Solo el líder necesita la información clínica en tiempo real","Informar a los familiares mientras se reanima al bebé"], c:1, e:"Compartir información en voz alta ('FC 55 lpm, no mejora con VPP') permite que todo el equipo anticipe el siguiente paso, mejora la coordinación y reduce errores de comunicación."},
+  {t:"¿Cuál es el rol del líder del equipo durante el briefing previo al parto de riesgo?", ops:["Solo supervisar que los demás hagan su trabajo correctamente","Asignar roles explícitos, revisar el plan anticipado, asegurarse de que el equipo entiende el plan y crear un ambiente donde todos puedan expresar preocupaciones","Solo preparar los medicamentos de emergencia","Revisar el expediente médico de la madre en detalle"], c:1, e:"El líder en el briefing asigna roles por nombre, revisa el plan ('si no respira, inicia VPP en 30 seg'), verifica comprensión del equipo y establece que cualquier preocupación puede expresarse sin importar jerarquía."}
+];
+
+var preguntasActuales = [];
+var respuestasSeleccionadas = [];
+var examenEnviado = false;
+
+function seleccionarPreguntasAleatorias() {
+  var mezcladas = mezclar(bancoPreguntras);
+  preguntasActuales = mezcladas.slice(0, 10).map(function(p) {
+    var idx = p.ops.map(function(op, i){ return {texto:op, esCorrecta:i===p.c}; });
+    var mezc = mezclar(idx);
+    return {t:p.t, ops:mezc.map(function(o){ return o.texto; }), c:mezc.findIndex(function(o){ return o.esCorrecta; }), e:p.e};
+  });
+}
+
+function renderExamen() {
+  seleccionarPreguntasAleatorias();
+  respuestasSeleccionadas = new Array(10).fill(-1);
+  examenEnviado = false;
+  var cont = document.getElementById('preguntas-container');
+  cont.innerHTML = '';
+  preguntasActuales.forEach(function(p, i) {
+    var div = document.createElement('div');
+    div.className = 'pregunta-bloque';
+    var ops = p.ops.map(function(op, j) {
+      return '<div class="opcion" id="op-'+i+'-'+j+'" onclick="seleccionarOpcion('+i+','+j+')">' +
+        '<input type="radio" name="p'+i+'" id="r'+i+j+'"><label for="r'+i+j+'" style="cursor:pointer">'+op+'</label></div>';
+    }).join('');
+    div.innerHTML = '<div class="pregunta-num">Pregunta '+(i+1)+' de 10</div>' +
+      '<div class="pregunta-texto">'+p.t+'</div>' +
+      '<div class="opciones">'+ops+'</div>' +
+      '<div class="explicacion" id="exp-'+i+'">✅ <strong>Explicación:</strong> '+p.e+'</div>';
+    cont.appendChild(div);
+  });
+  document.getElementById('resultado-box').classList.remove('visible');
+  document.getElementById('btn-verificar').style.display = 'inline-flex';
+  document.getElementById('btn-reiniciar-ex').style.display = 'none';
+}
+
+function seleccionarOpcion(pi, oi) {
+  if (examenEnviado) return;
+  respuestasSeleccionadas[pi] = oi;
+  for (var j = 0; j < preguntasActuales[pi].ops.length; j++) {
+    var el = document.getElementById('op-'+pi+'-'+j);
+    el.style.borderColor=''; el.style.background='';
+  }
+  var sel = document.getElementById('op-'+pi+'-'+oi);
+  sel.style.borderColor='var(--azul)'; sel.style.background='var(--azul-claro)';
+  var r = sel.querySelector('input[type=radio]');
+  if (r) r.checked = true;
+}
+
+function verificarExamen() {
+  var sin = respuestasSeleccionadas.filter(function(r){ return r===-1; }).length;
+  if (sin > 0){ alert('Faltan '+sin+' pregunta(s) por responder.'); return; }
+  examenEnviado = true;
+  var correctas = 0;
+  preguntasActuales.forEach(function(p, i) {
+    for (var j = 0; j < p.ops.length; j++) {
+      var el = document.getElementById('op-'+i+'-'+j);
+      el.classList.add('desactivada');
+      if (j===p.c) el.classList.add('correcta');
+      else if (j===respuestasSeleccionadas[i]) el.classList.add('incorrecta');
+    }
+    document.getElementById('exp-'+i).classList.add('visible');
+    if (respuestasSeleccionadas[i]===p.c) correctas++;
+  });
+  var pct = Math.round(correctas/10*100);
+  var sc = document.getElementById('resultado-score');
+  sc.textContent = correctas+' / 10 ('+pct+'%)';
+  sc.style.color = pct>=80?'var(--verde)':pct>=60?'var(--ambar)':'var(--rojo)';
+  var fill = document.getElementById('barra-fill');
+  fill.style.width=pct+'%';
+  fill.style.background=pct>=80?'var(--verde)':pct>=60?'var(--ambar)':'var(--rojo)';
+  document.getElementById('resultado-msg').textContent =
+    pct>=90?'\u00a1Excelente! Dominas la preparaci\u00f3n prenatal del NRP.' :
+    pct>=80?'\u00a1Muy bien! Est\u00e1s listo para el examen oficial.' :
+    pct>=60?'Buen intento. Repasa los conceptos marcados e int\u00e9ntalo de nuevo.' :
+    'Necesitas reforzar este cap\u00edtulo. Revisa las flashcards y los casos cl\u00ednicos. \u00a1T\u00fa puedes!';
+  document.getElementById('resultado-box').classList.add('visible');
+  document.getElementById('btn-verificar').style.display='none';
+  document.getElementById('btn-reiniciar-ex').style.display='inline-flex';
+  document.getElementById('resultado-box').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function reiniciarExamen(){ renderExamen(); }
+
+// ── INIT ──
+inicializarChecklist();
+renderFlashcards();
+renderExamen();
+</script>
+</body>
+</html>
